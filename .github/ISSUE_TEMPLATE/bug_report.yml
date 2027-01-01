@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a bug, crash, or keyboard detection issue
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **Ajazz AK820 Monochrome**! Please fill out the details below so the issue can be reproduced quickly.
+
+  - type: input
+    id: version
+    attributes:
+      label: App Version
+      placeholder: e.g. v2.1.55
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows Version
+      options:
+        - Windows 11 (64-bit)
+        - Windows 10 (64-bit)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Keyboard Variant / Firmware
+      description: Found in Settings → Device Information (only Wired USB-C V1, VID 0x1A2C / PID 0x6E81 is supported).
+      placeholder: e.g. Ajazz AK820 Monochrome Wired V1, FW v8
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rtss
+    attributes:
+      label: Using RivaTuner / MSI Afterburner / Overlay Tools?
+      options:
+        - No
+        - Yes (excluded Ajazz AK820 Monochrome.exe in RTSS)
+        - Yes (not excluded)
+        - Not sure
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open app and go to ...
+        2. Click ...
+        3. Issue happens ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      placeholder: Describe what you expected to happen and what actually happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra Notes / Screenshots (optional)
+      description: Drag and drop screenshots here if helpful. Do not include personal info or backup files with private macros.
