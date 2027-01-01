@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajazz AK820 Monochrome by hellomasn</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="titlebar" id="customTitlebar">
+    <div class="titlebar-drag" data-tauri-drag-region aria-hidden="true"></div>
+    <div class="titlebar-controls">
+      <button type="button" class="tb-btn" id="btnWinMin" aria-label="Minimize" title="Minimize">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+      </button>
+      <button type="button" class="tb-btn" id="btnWinMax" aria-label="Maximize" title="Maximize">
+        <svg id="winMaxIcon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="2.25" y="2.25" width="7.5" height="7.5"/></svg>
+      </button>
+      <button type="button" class="tb-btn tb-close" id="btnWinClose" aria-label="Close" title="Close">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- ==================== LEFT STRUCTURED SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <!-- Brand Header (official transparent Ajazz Red emblem) -->
+      <div class="sidebar-head">
+        <span class="brand-mark-box" aria-hidden="true">
+          <svg class="brand-svg" viewBox="1.8 2.5 60.4 60.45" fill="none" stroke="#E8383D" stroke-width="3.3" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt">
+            <path d="M 32 5.4 L 18.2 27.6 L 23 30.6 L 4.8 60 L 11.8 60 L 15.2 54.4 A 24 24 0 0 0 48.8 54.4 L 52.2 60 L 59.2 60 L 51.6 47.8 Q 54.6 33.2 32 5.4 Z"/>
+            <path d="M 24.6 27.4 L 32 16 Q 46.6 31.8 47 43.2"/>
+            <path d="M 32 28.4 L 19 49 A 18 18 0 0 0 44.6 49 Z"/>
+          </svg>
+        </span>
+        <div class="brand-stack">
+          <span class="brand-name">Ajazz AK820</span>
+          <span class="brand-sub" data-i18n="appSub">Monochrome</span>
+        </div>
+        <span class="brand-hm-box" title="hellomasn" aria-hidden="true">
+          <svg class="brand-hm-svg" viewBox="15 18 120 114" fill="none">
+            <path d="M15 18H39V54H66L87 75V132H63V81L57 75H39V132H15V18Z" fill="currentColor"/>
+            <path d="M87 54H114L135 75V132H111V81L105 75H87V54Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Structured Ladder: Navigation + Profiles -->
+      <div class="sidebar-body">
+        <div class="sb-section">
+          <div class="sb-label" data-i18n="secMenu">Navigasi</div>
+          <nav class="sb-nav" role="tablist" aria-label="Main navigation">
+            <span class="sb-nav-glider" aria-hidden="true"><span class="ui-rail-bar ui-rail-left" aria-hidden="true"></span></span>
+            <button type="button" class="sb-nav-btn active" data-tab="remap" role="tab" aria-selected="true">
+              <span class="sb-ico-box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/>
+                </svg>
+              </span>
+              <span class="sb-nav-text" data-i18n="navRemap">Remap Tombol</span>
+            </button>
+
+            <button type="button" class="sb-nav-btn" data-tab="lighting" role="tab" aria-selected="false">
+              <span class="sb-ico-box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"/>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                </svg>
+              </span>
+              <span class="sb-nav-text" data-i18n="navLight">Pencahayaan</span>
+            </button>
+
+            <button type="button" class="sb-nav-btn" data-tab="macros" role="tab" aria-selected="false">
+              <span class="sb-ico-box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+              </span>
+              <span class="sb-nav-text" data-i18n="navMacro">Editor Makro</span>
+            </button>
+
+            <button type="button" class="sb-nav-btn" data-tab="settings" role="tab" aria-selected="false">
+              <span class="sb-ico-box">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+              </span>
+              <span class="sb-nav-text" data-i18n="navSettings">Pengaturan</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sb-section">
+          <div class="sb-label-row">
+            <div class="sb-label" data-i18n="secProfiles">Profil Keyboard</div>
+            <button type="button" class="sb-add-btn" id="btnAddProfile" title="Tambah Profil Baru" aria-label="Add Profile">
+              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+            </button>
+          </div>
+          <div class="sb-profiles" id="profileGroup"></div>
+        </div>
+      </div>
+
+      <!-- Pinned Sidebar Footer: Device Status + Language & Theme -->
+      <div class="sidebar-foot">
+        <div class="conn-card is-connecting" id="connPill" role="group">
+          <span class="conn-ico-box" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v5"/>
+              <rect x="7" y="7" width="10" height="7" rx="3"/>
+              <path d="M10 14v3a2 2 0 0 0 4 0v-3"/>
+              <path d="M12 19v3"/>
+            </svg>
+          </span>
+          <span class="conn-stack">
+            <span class="conn-title" id="connText">Menyambungkan...</span>
+            <span class="conn-meta mono" id="connMeta">VID 1A2C:6E81  |  FW —</span>
+          </span>
+          <button type="button" class="conn-refresh-btn" id="btnRefreshConn" aria-label="Refresh USB" title="Refresh & Recovery USB">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sb-utils">
+          <button type="button" class="btn btn-outline btn-util" id="btnLang" title="Bahasa Indonesia / English">
+            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="mono" id="langLabel">ID</span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-util" id="btnTheme" title="Dark / Light Theme">
+            <svg class="ico ico-sm" id="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="ico ico-sm hidden" id="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span id="themeLabel">Gelap</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT MAIN COLUMN ==================== -->
+    <div class="main-col">
+      <!-- Main Page Header (exact 56px height matching Sidebar Brand Header) -->
+      <header class="page-head">
+        <div class="page-head-left">
+          <h1 class="page-title" id="pageTitle">Remap Tombol</h1>
+          <p class="page-sub" id="pageSub">Profil aktif: Standar</p>
+        </div>
+
+        <!-- Unified Morphing Tutorial (?) <-> Notification Pill (Gaya A) -->
+        <div class="page-head-right">
+          <button type="button" class="header-toast" id="toast" role="button" aria-live="polite" title="Panduan lengkap menu ini">
+            <span class="header-toast-pulse" aria-hidden="true"></span>
+            <span class="header-toast-dot" aria-hidden="true"></span>
+            <span class="header-toast-ico" aria-hidden="true">
+              <svg class="ico ico-sm toast-svg-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <svg class="ico ico-sm toast-svg-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <svg class="ico ico-sm toast-svg-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </span>
+            <span class="header-toast-body" id="toastBody">
+              <span class="header-toast-msg" id="toastMsg"></span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN WORKSPACE BODY ==================== -->
+      <main class="workspace">
+        <!-- STEP 1: FULL-WIDTH KEYBOARD STAGE CARD (aligned flush left & right with Step 2 below) -->
+        <section class="card kb-card" id="kbStage">
+          <div class="card-bar">
+            <div class="card-bar-left">
+              <span class="ice-bar"></span>
+              <span class="card-bar-title" id="kbStepTitle" data-i18n="step1Title">1. Pilih Tombol Keyboard</span>
+            </div>
+            <div class="card-bar-right">
+              <div class="kb-bar-stats" id="kbRemapStats">
+                <div class="stat-pill stat-pill-sm"><span data-i18n="slotRemap">Remap</span><strong class="mono" id="cntRemap">0/12</strong></div>
+                <div class="stat-pill stat-pill-sm"><span data-i18n="slotMacro">Makro / Pintasan</span><strong class="mono" id="cntMacro">0/12</strong></div>
+              </div>
+              <div class="btn-group edition-switch" id="editionGroup" role="radiogroup" aria-label="Keyboard edition" style="--seg-count:2; --seg-w:68px;">
+                <span class="tab-glider" aria-hidden="true"></span>
+                <button type="button" class="btn btn-outline btn-xs active" data-edition="white" role="radio" aria-checked="true" data-i18n="editionWhite">Putih</button>
+                <button type="button" class="btn btn-outline btn-xs" data-edition="black" role="radio" aria-checked="false" data-i18n="editionBlack">Hitam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kb-tray" id="kbTray">
+            <div class="kb-chassis kb-photo-stage" id="kbChassis" data-anim="static" data-view="remap" data-edition="white" data-white-tone="balanced">
+              <img class="kb-photo" id="kbPhotoImg" src="./images/ak820-white.jpg" alt="Ajazz AK820 Monochrome" draggable="false" />
+
+              <canvas class="kb-cv kb-cv-plate" id="kbCvPlate" width="480" height="200" aria-hidden="true"></canvas>
+              <canvas class="kb-cv kb-cv-bounce" id="kbCvBounce" width="480" height="200" aria-hidden="true"></canvas>
+              <canvas class="kb-cv kb-cv-legend" id="kbCvLegend" width="480" height="200" aria-hidden="true"></canvas>
+
+              <span class="kb-caps-dot" id="capsLedDot" aria-hidden="true"></span>
+
+              <div class="kb-grid kb-hit-layer" id="kbGrid"></div>
+
+              <button type="button" class="kb-knob-btn" id="kbKnobBtn" tabindex="-1">
+                <span class="kb-knob-body" aria-hidden="true">
+                  <span class="kb-knob-top">
+                    <span class="kb-knob-readout">
+                      <span class="knob-sound-layer" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <path class="vol-wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                          <path class="vol-wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                        </svg>
+                      </span>
+                      <span class="knob-val-layer is-live" id="knobSlotA"><span class="knob-num">—</span></span>
+                      <span class="knob-val-layer" id="knobSlotB"><span class="knob-num">—</span></span>
+                      <span class="knob-mute-layer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                          <line x1="22" y1="9" x2="16" y2="15"/>
+                          <line x1="16" y1="9" x2="22" y2="15"/>
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Integrated Key Inspector Footer (Remap tab only — zero orphan bar!) -->
+          <div class="kb-footer" id="kbInspectorFoot">
+            <div class="inspector-left" id="inspectorInfo">
+              <span class="inspector-prompt" data-i18n="selectKeyPrompt">Klik salah satu tombol di atas untuk mulai mengubah fungsinya.</span>
+            </div>
+            <div class="inspector-right">
+              <span class="key-test-chip hidden" id="keyTestBanner">
+                <span data-i18n="keyTestHint">Tes aktif</span>
+                <span class="mono key-test-last" id="keyTestLast">—</span>
+              </span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnKeyTest">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                <span data-i18n="btnKeyTest">Tes Tombol</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetKey" disabled data-i18n="btnResetKey">Reset Tombol</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnResetAll" data-i18n="btnResetAll">Reset Semua</button>
+            </div>
+          </div>
+
+          <!-- Integrated Lighting Note Footer (Lighting tab only — exact same height as Remap footer for 0px layout shift) -->
+          <div class="kb-footer kb-footer-note hidden" id="kbLightFoot">
+            <svg class="ico ico-sm kb-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span class="kb-light-note" data-i18n="lightSimNote">Pratinjau di layar adalah simulasi visual (komunikasi USB lampu AK820 bersifat satu arah dari PC ke keyboard). Level "Mati" benar-benar mematikan LED fisik keyboard.</span>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 1: KEY REMAP (STEP 2 CARD) ==================== -->
+        <section class="view-pane" id="viewRemap">
+          <div class="card picker-card">
+            <div class="card-bar">
+              <div class="card-bar-left">
+                <span class="ice-bar"></span>
+                <span class="card-bar-title" data-i18n="step2Title">2. Pilih Fungsi Pengganti</span>
+              </div>
+              <div class="btn-group" role="tablist" aria-label="Remap categories" style="--seg-count:4; --seg-w:108px;">
+                <span class="tab-glider" aria-hidden="true"></span>
+                <button type="button" class="btn btn-outline btn-sm sub-tab active" data-cat="standard" data-i18n="catStandard">Standar</button>
+                <button type="button" class="btn btn-outline btn-sm sub-tab" data-cat="media" data-i18n="catMedia">Multimedia</button>
+                <button type="button" class="btn btn-outline btn-sm sub-tab" data-cat="shortcut" data-i18n="catShortcut">Pintasan</button>
+                <button type="button" class="btn btn-outline btn-sm sub-tab" data-cat="macro" data-i18n="catMacro">Makro</button>
+              </div>
+            </div>
+
+            <div class="picker-body">
+              <!-- Standard 105-key ANSI visual picker -->
+              <div class="cat-pane" id="paneStandard">
+                <div class="std-picker-wrap" id="stdPickerWrap">
+                  <div class="std-grid" id="stdGrid"></div>
+                </div>
+              </div>
+
+              <!-- Multimedia (20 items = exact 5x4 symmetric grid) -->
+              <div class="cat-pane hidden" id="paneMedia">
+                <div class="grid-media" id="mediaGrid"></div>
+              </div>
+
+              <!-- Shortcuts (12-col split: 8 cols = 4x4 presets, 4 cols = custom builder) -->
+              <div class="cat-pane hidden" id="paneShortcut">
+                <div class="grid-12 sc-split">
+                  <div class="col-8 sc-presets-col">
+                    <div class="sub-section-label" data-i18n="shortcutPresetsTitle">Pintasan Cepat (1-Klik)</div>
+                    <div class="grid-sc-presets" id="shortcutPresetGrid"></div>
+                    <div class="sc-extra-wrap">
+                      <div class="sub-section-label sc-extra-title" data-i18n="stdExtraLabel">Tombol Ekstra (Hotkey)</div>
+                      <div class="std-extra-grid" id="stdExtraGrid"></div>
+                    </div>
+                  </div>
+
+                  <div class="col-4 sc-custom-col">
+                    <div class="sub-section-label" data-i18n="shortcutCustomTitle">Pembuat Pintasan Kustom</div>
+                    <div class="sc-builder-box">
+                      <div class="sc-preview-strip" id="scPreviewStrip">
+                        <span class="muted">—</span>
+                      </div>
+
+                      <div class="field-group">
+                        <div class="field-label" data-i18n="shortcutModLabel">Tombol Pengubah (Opsional)</div>
+                        <div class="mod-grid" id="scModGrid">
+                          <button type="button" class="mod-btn" data-mod="ctrl">Ctrl</button>
+                          <button type="button" class="mod-btn" data-mod="shift">Shift</button>
+                          <button type="button" class="mod-btn" data-mod="alt">Alt</button>
+                          <button type="button" class="mod-btn" data-mod="win">Win</button>
+                        </div>
+                      </div>
+
+                      <div class="field-group">
+                        <div class="field-label" data-i18n="shortcutKeyLabel">Tombol Utama (Wajib)</div>
+                        <input type="text" class="capture-input mono" id="scKeyInput" readonly autocomplete="off" />
+                      </div>
+
+                      <div class="sc-actions">
+                        <button type="button" class="btn btn-outline btn-sm" id="btnScClear" data-i18n="shortcutClear">Bersihkan</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnScApply" data-i18n="shortcutApply">Terapkan Pintasan</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Macro Assignment -->
+              <div class="cat-pane hidden" id="paneMacro">
+                <div class="macro-bind-head">
+                  <span class="muted" data-i18n="macroBindHint">Klik makro untuk memasangkannya ke tombol keyboard yang sedang dipilih.</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnGoMacroEditor" data-i18n="macroGoEditor">Buka Editor Makro</button>
+                </div>
+                <div class="grid-macro-bind" id="macroBindGrid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: LIGHTING (12-COL SPLIT: 8 COLS MODES + 4 COLS CONTROLS) ==================== -->
+        <section class="view-pane hidden" id="viewLighting">
+          <div class="grid-12 lighting-grid">
+            <!-- Step 2: 19 Backlight Modes (8 cols) -->
+            <div class="card col-8 light-modes-card">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="lightStep2Modes">2. Pilih Efek Lampu</span>
+                </div>
+                <span class="mono badge-soft">19 MODE</span>
+              </div>
+              <div class="card-pad light-modes-body">
+                <div class="light-mode-grid" id="lightModeGrid"></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Power, Real Brightness (Off/25-100%) & Speed (4 cols) -->
+            <div class="card col-4 light-ctrl-card">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="lightStep3Ctrl">3. Kecerahan & Kecepatan</span>
+                </div>
+              </div>
+
+              <div class="card-pad light-ctrl-body">
+                <!-- Real Hardware Brightness (1=Off, 2=25%, 3=50%, 4=75%, 5=100%) -->
+                <div class="ctrl-block">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label" data-i18n="lightBrightness">Kecerahan</span>
+                    <span class="mono ctrl-val" id="valBrightness">Maksimal (100%)</span>
+                  </div>
+                  <div class="seg-meter" id="meterBrightness" data-ctrl="brightness"></div>
+                </div>
+
+                <!-- Speed (1..5) -->
+                <div class="ctrl-block" id="blockSpeed">
+                  <div class="ctrl-head">
+                    <span class="ctrl-label" data-i18n="lightSpeed">Kecepatan Efek</span>
+                    <span class="mono ctrl-val" id="valSpeed">Normal</span>
+                  </div>
+                  <div class="seg-meter" id="meterSpeed" data-ctrl="speed"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: MACRO EDITOR (12-COL SPLIT: 4 COLS LIST + 8 COLS EDITOR) ==================== -->
+        <section class="view-pane hidden" id="viewMacros">
+          <div class="grid-12 macro-grid">
+            <!-- Left: Macro Library (4 cols) -->
+            <div class="card col-4 macro-list-card">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="macroListTitle">Daftar Makro</span>
+                  <span class="mono badge-soft" id="macroCountBadge">0</span>
+                </div>
+                <div class="card-bar-right">
+                  <button type="button" class="btn btn-primary btn-xs" id="btnMacroAdd">
+                    <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                    <span data-i18n="macroNew">Baru</span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" id="btnMacroImport" data-i18n="macroImport">Impor</button>
+                  <input type="file" id="macroFileInput" accept=".json" class="hidden" />
+                </div>
+              </div>
+              <div class="card-pad macro-list-body">
+                <div class="macro-list" id="macroList"></div>
+              </div>
+            </div>
+
+            <!-- Right: Structured 3-Step Macro Editor (8 cols) -->
+            <div class="card col-8 macro-ed-card">
+              <div class="macro-empty-state" id="macroEmptyState">
+                <svg class="empty-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="4 17 10 11 4 5"/>
+                  <line x1="12" y1="19" x2="20" y2="19"/>
+                </svg>
+                <p data-i18n="macroNoSelection">Pilih makro di daftar kiri atau klik "+ Baru" untuk mulai membuat makro.</p>
+                <div class="macro-guide-grid" aria-label="Macro Editor Guide">
+                  <div class="macro-guide-card">
+                    <span class="macro-guide-title" data-i18n="macroStep1Title">1. Buat Makro</span>
+                    <span class="macro-guide-desc" data-i18n="macroStep1Desc">Klik "+ Baru" untuk memberi nama makro baru.</span>
+                  </div>
+                  <div class="macro-guide-card">
+                    <span class="macro-guide-title" data-i18n="macroStep2Title">2. Rekam / Manual</span>
+                    <span class="macro-guide-desc" data-i18n="macroStep2Desc">Klik "Mulai Rekam" lalu ketik, atau tambah tombol manual.</span>
+                  </div>
+                  <div class="macro-guide-card">
+                    <span class="macro-guide-title" data-i18n="macroStep3Title">3. Atur &amp; Tes</span>
+                    <span class="macro-guide-desc" data-i18n="macroStep3Desc">Atur jeda (ms), pengulangan, lalu cek lewat "Tes Preview".</span>
+                  </div>
+                  <div class="macro-guide-card">
+                    <span class="macro-guide-title" data-i18n="macroStep4Title">4. Pasang ke Tombol</span>
+                    <span class="macro-guide-desc" data-i18n="macroStep4Desc">Buka Remap Tombol → pilih tombol → sub-tab Makro.</span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="btnMacroEmptyAdd">
+                  <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                  <span data-i18n="macroEmptyCreate">Buat Makro Pertama</span>
+                </button>
+              </div>
+
+              <div class="macro-editor-body hidden" id="macroEditorBody">
+                <div class="card-bar">
+                  <div class="card-bar-left">
+                    <span class="ice-bar"></span>
+                    <span class="card-bar-title" id="macroEdTitle">Macro 1</span>
+                    <span class="mono badge-soft" id="macroActionBadge">0 / 30</span>
+                  </div>
+                  <div class="card-bar-right">
+                    <button type="button" class="btn btn-outline btn-sm" id="btnMacroPreview">
+                      <span id="macroPreviewLabel" data-i18n="macroPreviewStart">Tes Preview</span>
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnMacroRecord">
+                      <span id="macroRecordLabel" data-i18n="macroRecordStart">Mulai Rekam</span>
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="btnMacroClear" data-i18n="macroClearActions">Bersihkan</button>
+                  </div>
+                </div>
+
+                <div class="card-pad macro-ed-inner">
+                  <div class="rec-banner hidden" id="macroRecBanner">
+                    <span data-i18n="macroRecordingHint">Sedang merekam — tekan tombol di keyboard kamu (maks. 30 aksi).</span>
+                  </div>
+                  <div class="rec-banner preview-banner hidden" id="macroPreviewBanner">
+                    <span id="macroPreviewText">—</span>
+                  </div>
+
+                  <!-- Step 1 & Step 2 aligned side-by-side in crisp 50/50 3-row twin layout -->
+                  <div class="macro-step-grid">
+                    <div class="macro-step-box">
+                      <div class="macro-step-head">
+                        <div class="sub-section-label" data-i18n="macroStep1Opt">1. Opsi Rekaman &amp; Pengulangan</div>
+                      </div>
+                      <div class="macro-step-row">
+                        <div class="btn-group macro-delay-group" id="macroDelayModeGroup" style="--seg-count:3;">
+                          <span class="tab-glider" aria-hidden="true"></span>
+                          <button type="button" class="btn btn-outline btn-xs active" data-dmode="real" data-i18n="macroDelayReal">Sesuai Ketikan</button>
+                          <button type="button" class="btn btn-outline btn-xs" data-dmode="fixed" data-i18n="macroDelayFixed">Tetap</button>
+                          <button type="button" class="btn btn-outline btn-xs" data-dmode="min" data-i18n="macroDelayMin">10 ms</button>
+                        </div>
+                      </div>
+                      <div class="macro-sub-grid">
+                        <div class="macro-field is-dimmed" id="macroFixedDelayWrap">
+                          <span class="macro-field-lbl" data-i18n="macroFixedDelayLabel">Jeda Tetap</span>
+                          <div class="stepper-bar">
+                            <button type="button" class="stepper-btn" id="btnFixedDec" aria-label="Decrease Fixed Delay" disabled>
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2.5" y1="6" x2="9.5" y2="6"/></svg>
+                            </button>
+                            <input type="number" class="stepper-input mono" id="macroFixedDelay" min="10" max="31000" value="50" disabled />
+                            <span class="muted mono unit-ms">ms</span>
+                            <button type="button" class="stepper-btn" id="btnFixedInc" aria-label="Increase Fixed Delay" disabled>
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="macro-field" title="Repeat Count (1-255)">
+                          <span class="macro-field-lbl" data-i18n="macroRepeatCount">Pengulangan</span>
+                          <div class="stepper-bar">
+                            <button type="button" class="stepper-btn" id="btnRepDec" aria-label="Decrease Repeat">
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2.5" y1="6" x2="9.5" y2="6"/></svg>
+                            </button>
+                            <input type="number" class="stepper-input mono" id="macroRepeatInput" min="1" max="255" value="1" />
+                            <button type="button" class="stepper-btn" id="btnRepInc" aria-label="Increase Repeat">
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="macro-step-box">
+                      <div class="macro-step-head">
+                        <div class="sub-section-label" data-i18n="macroStep2Manual">2. Tambah Aksi Manual</div>
+                        <button type="button" class="btn btn-outline btn-xs" id="btnMacroTextGen" data-i18n="macroTextGenBtn">Ketik Teks</button>
+                      </div>
+                      <div class="macro-step-row">
+                        <input type="text" class="capture-input capture-input-sm mono" id="macroManualKey" readonly autocomplete="off" />
+                      </div>
+                      <div class="macro-sub-grid">
+                        <div class="macro-field" title="Delay (ms)">
+                          <span class="macro-field-lbl" data-i18n="macroManualDelayLabel">Jeda Aksi</span>
+                          <div class="stepper-bar">
+                            <button type="button" class="stepper-btn" id="btnManualDelayDec" aria-label="Decrease Delay">
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="2.5" y1="6" x2="9.5" y2="6"/></svg>
+                            </button>
+                            <input type="number" class="stepper-input mono" id="macroManualDelay" min="10" max="31000" value="50" />
+                            <span class="muted mono unit-ms">ms</span>
+                            <button type="button" class="stepper-btn" id="btnManualDelayInc" aria-label="Increase Delay">
+                              <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="macro-field macro-field-action">
+                          <span class="macro-field-lbl macro-field-lbl-spacer" aria-hidden="true">&nbsp;</span>
+                          <button type="button" class="btn btn-outline btn-sm macro-add-btn" id="btnMacroManualAdd">
+                            <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="6" y1="2.25" x2="6" y2="9.75"/><line x1="2.25" y1="6" x2="9.75" y2="6"/></svg>
+                            <span data-i18n="macroAddBtn">Tambah</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Action Table -->
+                  <div class="macro-table-section">
+                    <div class="sub-section-label" data-i18n="macroStep3Table">3. Urutan Aksi Makro</div>
+                    <div class="macro-table-wrap">
+                      <table class="macro-table">
+                        <thead>
+                          <tr>
+                            <th class="col-no" data-i18n="macroColNo">#</th>
+                            <th class="col-key" data-i18n="macroColKey">Tombol</th>
+                            <th class="col-act" data-i18n="macroColAction">Aksi</th>
+                            <th class="col-delay" data-i18n="macroColDelay">Jeda (ms)</th>
+                            <th class="col-ops" data-i18n="macroColOps">Urutan / Hapus</th>
+                          </tr>
+                        </thead>
+                        <tbody id="macroTableBody"></tbody>
+                      </table>
+                      <div class="table-empty hidden" id="macroTableEmpty" data-i18n="macroActionsEmpty">Belum ada aksi. Klik "Mulai Rekam" atau tambah aksi manual di atas.</div>
+                    </div>
+                  </div>
+
+                  <div class="macro-ed-footer muted" data-i18n="macroSyncHint">Perubahan makro langsung disinkronkan ke keyboard bila sedang terpasang pada tombol.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: SETTINGS (12-COL STRUCTURED BENTO) ==================== -->
+        <section class="view-pane hidden" id="viewSettings">
+          <div class="grid-12 settings-grid">
+            <!-- Device Information (6 cols) -->
+            <div class="card col-6">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="setDeviceTitle">Informasi Perangkat</span>
+                </div>
+              </div>
+              <div class="card-pad">
+                <div class="kv-list">
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setModel">Model Keyboard</span>
+                    <span class="kv-v" id="setModelVal">Ajazz AK820 Monochrome</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setUsbId">Identitas USB (VID / PID)</span>
+                    <span class="kv-v mono" id="setUsbIdVal">VID 0x1A2C / PID 0x6E81</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setProtocol">Arsitektur Protokol</span>
+                    <span class="kv-v mono" data-i18n="setProtocolVal">Semico 680K-V6 (82 Tombol + Knob)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setInterface">Antarmuka HID</span>
+                    <span class="kv-v mono" id="setHidVal">0xFF01 / ReportID 7 (64B)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setFirmware">Versi Firmware</span>
+                    <span class="kv-v kv-inline">
+                      <span class="mono" id="setFwVal">—</span>
+                      <button type="button" class="btn btn-outline btn-xs" id="btnRefreshFw" data-i18n="setRefreshFw">Baca Ulang</button>
+                    </span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setStatus">Status Koneksi</span>
+                    <span class="kv-v" id="setConnStatus">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hardware FN Shortcuts (6 cols) -->
+            <div class="card col-6">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="setShortcutsTitle">Pintasan Bawaan Keyboard (FN)</span>
+                </div>
+              </div>
+              <div class="card-pad">
+                <div class="hw-shortcut-list" id="hwShortcutList"></div>
+              </div>
+            </div>
+
+            <!-- About & Creator (hellomasn) (6 cols) -->
+            <div class="card col-6">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="setAboutTitle">Tentang & Kreator</span>
+                </div>
+                <div class="card-bar-right">
+                  <button type="button" class="btn btn-outline btn-xs" id="btnCreatorServices">
+                    <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="4.6"/><line x1="6" y1="5.4" x2="6" y2="8.4"/><circle cx="6" cy="3.6" r="0.55" fill="currentColor" stroke="none"/></svg>
+                    <span data-i18n="setServicesBtn">Layanan &amp; Jasa</span>
+                  </button>
+                </div>
+              </div>
+              <div class="card-pad creator-pad">
+                <div class="creator-hero">
+                  <span class="creator-logo-box" aria-hidden="true">
+                    <svg class="creator-logo-svg" viewBox="15 18 120 114" fill="none">
+                      <path d="M15 18H39V54H66L87 75V132H63V81L57 75H39V132H15V18Z" fill="currentColor"/>
+                      <path d="M87 54H114L135 75V132H111V81L105 75H87V54Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <div class="creator-meta">
+                    <div class="creator-name">hellomasn</div>
+                    <p class="creator-desc" data-i18n="setAboutDesc">Dirancang &amp; dikembangkan oleh hellomasn untuk Ajazz AK820 Monochrome.</p>
+                  </div>
+                </div>
+
+                <div class="social-grid">
+                  <button type="button" class="social-btn" data-contact="ig">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="18" height="18" x="3" y="3" rx="5" ry="5"/>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                      <path d="M17.5 6.5h.01"/>
+                    </svg>
+                    <span class="social-text">
+                      <span class="social-label">Instagram</span>
+                      <span class="social-handle">@hellomasn.ig</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="social-btn" data-contact="tiktok">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.5 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+                    </svg>
+                    <span class="social-text">
+                      <span class="social-label">TikTok</span>
+                      <span class="social-handle">@hellomasn</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="social-btn" data-contact="wa">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                    </svg>
+                    <span class="social-text">
+                      <span class="social-label">WhatsApp</span>
+                      <span class="social-handle" data-i18n="contactWaSoon">Belum tersedia</span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="social-btn" data-contact="email">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span class="social-text">
+                      <span class="social-label">Email</span>
+                      <span class="social-handle">hellomasn.id@gmail.com</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Software Information & Factory Reset (6 cols) -->
+            <div class="card col-6">
+              <div class="card-bar">
+                <div class="card-bar-left">
+                  <span class="ice-bar"></span>
+                  <span class="card-bar-title" data-i18n="setSoftwareTitle">Reset Pabrik &amp; Info Software</span>
+                </div>
+              </div>
+              <div class="card-pad reset-pad">
+                <div class="reset-hero">
+                  <div class="reset-section-head">
+                    <span class="reset-section-title" data-i18n="setResetTitle">Reset Pengaturan Pabrik</span>
+                    <div class="reset-btn-row">
+                      <button type="button" class="btn btn-outline btn-xs" id="btnExportBackup" data-i18n="setExportBackup">Ekspor Backup</button>
+                      <button type="button" class="btn btn-outline btn-xs" id="btnImportBackup" data-i18n="setImportBackup">Impor Backup</button>
+                      <input type="file" id="backupFileInput" accept=".json" class="hidden" />
+                      <button type="button" class="btn btn-outline btn-xs" id="btnFactoryReset" data-i18n="setResetBtn">Reset Pabrik</button>
+                    </div>
+                  </div>
+                  <p class="reset-card-desc" data-i18n="setResetDesc">Mengembalikan seluruh remap tombol, profil, makro, dan efek lampu ke bawaan pabrik Ajazz AK820. Tindakan ini tidak dapat dibatalkan.</p>
+                </div>
+                <div class="kv-list">
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setAppVer">Versi Aplikasi</span>
+                    <span class="kv-v mono">v2.1.55</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setEngine">Mesin Driver</span>
+                    <span class="kv-v mono">Tauri v2 + Rust (Overlapped HID)</span>
+                  </div>
+                  <div class="kv-row">
+                    <span class="kv-k" data-i18n="setAppMode">Mode Aplikasi</span>
+                    <span class="kv-v" data-i18n="setAppModeVal">100% Offline Lokal</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DIALOG ==================== -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Konfirmasi</h3>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc hidden" id="modalDesc"></p>
+        <input type="text" class="text-input hidden" id="modalInput" maxlength="24" autocomplete="off" />
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="modalCancel" data-i18n="cancel">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modalConfirm" data-i18n="confirm">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HELLOMASN SERVICES OVERLAY ==================== -->
+  <div class="modal-backdrop hidden" id="servicesBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box services-modal-box">
+      <div class="modal-head services-modal-head">
+        <div class="services-brand">
+          <span class="services-hm-box" aria-hidden="true">
+            <svg class="services-hm-svg" viewBox="15 18 120 114" fill="none">
+              <path d="M15 18H39V54H66L87 75V132H63V81L57 75H39V132H15V18Z" fill="currentColor"/>
+              <path d="M87 54H114L135 75V132H111V81L105 75H87V54Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <div class="services-brand-text">
+            <h3 class="modal-title">hellomasn</h3>
+            <span class="services-brand-sub" data-i18n="srvModalSub">Jasa Pembuatan Website, Aplikasi &amp; Desain Digital</span>
+          </div>
+        </div>
+        <button type="button" class="services-close-btn" id="btnServicesClose" aria-label="Close">
+          <svg class="ico-glyph" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><line x1="3" y1="3" x2="9" y2="9"/><line x1="9" y1="3" x2="3" y2="9"/></svg>
+        </button>
+      </div>
+      <div class="modal-body services-modal-body">
+        <p class="modal-desc" data-i18n="srvModalIntro">Butuh website, aplikasi kustom, portofolio, atau materi promosi digital? hellomasn siap membantu mulai dari perancangan hingga rilis.</p>
+        <div class="srv-grid">
+          <div class="srv-card">
+            <div class="srv-card-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+              <span class="srv-card-title" data-i18n="srv1Title">Website &amp; Company Profile</span>
+            </div>
+            <p class="srv-card-desc" data-i18n="srv1Desc">Pembuatan website bisnis, company profile, landing page, dan katalog produk dari nol.</p>
+          </div>
+          <div class="srv-card">
+            <div class="srv-card-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4"/></svg>
+              <span class="srv-card-title" data-i18n="srv2Title">Portofolio &amp; Kartu Profil</span>
+            </div>
+            <p class="srv-card-desc" data-i18n="srv2Desc">Website portofolio pribadi, personal branding, dan kartu profil digital modern.</p>
+          </div>
+          <div class="srv-card">
+            <div class="srv-card-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              <span class="srv-card-title" data-i18n="srv3Title">Aplikasi Kustom &amp; Modifikasi</span>
+            </div>
+            <p class="srv-card-desc" data-i18n="srv3Desc">Pembuatan aplikasi desktop/web dari nol, redesign antarmuka, atau edit aplikasi yang ada.</p>
+          </div>
+          <div class="srv-card">
+            <div class="srv-card-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span class="srv-card-title" data-i18n="srv4Title">UI/UX &amp; Materi Ads Digital</span>
+            </div>
+            <p class="srv-card-desc" data-i18n="srv4Desc">Desain tampilan produk yang rapi, materi promosi visual, dan kebutuhan iklan digital.</p>
+          </div>
+        </div>
+        <div class="srv-note" data-i18n="srvWaNote">Hubungi langsung lewat Instagram, TikTok, atau Email (WhatsApp belum tersedia saat ini).</div>
+      </div>
+      <div class="modal-foot services-modal-foot">
+        <div class="services-cta-group">
+          <button type="button" class="services-social-btn" data-contact="ig" title="Instagram (@hellomasn.ig)" aria-label="Instagram">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="18" height="18" x="3" y="3" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <path d="M17.5 6.5h.01"/>
+            </svg>
+          </button>
+          <button type="button" class="services-social-btn" data-contact="tiktok" title="TikTok (@hellomasn)" aria-label="TikTok">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.5 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </button>
+          <button type="button" class="services-social-btn" data-contact="email" title="Email (hellomasn.id@gmail.com)" aria-label="Email">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnServicesDone" data-i18n="srvClose">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIRST-LAUNCH WELCOME OVERLAY ==================== -->
+  <div class="modal-backdrop hidden" id="welcomeBackdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-box welcome-modal-box">
+      <div class="modal-head welcome-modal-head">
+        <div class="services-brand">
+          <span class="services-hm-box welcome-hm-box" aria-hidden="true">
+            <svg class="services-hm-svg welcome-hm-svg" viewBox="15 18 120 114" fill="none">
+              <path d="M15 18H39V54H66L87 75V132H63V81L57 75H39V132H15V18Z" fill="currentColor"/>
+              <path d="M87 54H114L135 75V132H111V81L105 75H87V54Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <div class="welcome-brand-text">
+            <h3 class="modal-title" id="welcomeTitle" data-i18n="welcomeTitle">Welcome to Ajazz AK820 Monochrome</h3>
+            <span class="welcome-brand-sub" data-i18n="welcomeSub">by hellomasn · Wired USB-C V1 Edition</span>
+          </div>
+        </div>
+        <div class="welcome-quick-group" role="group" aria-label="Quick Setup">
+          <button type="button" class="welcome-quick-btn welcome-lang-btn" id="btnWelcomeLang" title="Switch language (EN / ID)">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.5 9h17M3.5 15h17"/>
+              <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>
+            </svg>
+            <span id="welcomeLangCode">EN</span>
+          </button>
+          <button type="button" class="welcome-quick-btn welcome-theme-btn" id="btnWelcomeTheme" title="Dark theme + Black keyboard" aria-label="Toggle theme and keyboard color">
+            <svg class="ico" id="welcomeIcoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a7 7 0 1 0 11 11z"/>
+              <path d="M17 4.2l.45 1.35L18.8 6l-1.35.45L17 7.8l-.45-1.35L15.2 6l1.35-.45L17 4.2z" fill="currentColor" stroke="none"/>
+            </svg>
+            <svg class="ico hidden" id="welcomeIcoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.55 1.55M17.55 17.55l1.55 1.55M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.55-1.55M17.55 6.45l1.55-1.55"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body welcome-modal-body">
+        <p class="modal-desc" data-i18n="welcomeDesc">A free, lightweight, 100% offline driver built by hellomasn — tailored specifically for the Ajazz AK820 Monochrome keyboard. All remaps, macros, and lighting effects save straight to onboard memory.</p>
+        <div class="welcome-badges">
+          <span class="welcome-badge" data-i18n="welcomeBadge1">100% Offline</span>
+          <span class="welcome-badge" data-i18n="welcomeBadge2">0 Background Processes</span>
+          <span class="welcome-badge" data-i18n="welcomeBadge3">Onboard Memory</span>
+        </div>
+        <div class="welcome-support-box">
+          <p class="welcome-support-text" data-i18n="welcomeSupport">Found a bug, have feedback, or need support? Reach hellomasn via:</p>
+          <div class="services-cta-group">
+            <button type="button" class="services-social-btn" data-contact="ig" title="Instagram (@hellomasn.ig)" aria-label="Instagram">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <path d="M17.5 6.5h.01"/>
+              </svg>
+            </button>
+            <button type="button" class="services-social-btn" data-contact="tiktok" title="TikTok (@hellomasn)" aria-label="TikTok">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.5 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+              </svg>
+            </button>
+            <button type="button" class="services-social-btn" data-contact="email" title="Email (hellomasn.id@gmail.com)" aria-label="Email">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot welcome-modal-foot">
+        <span class="welcome-once-note" data-i18n="welcomeOnce">Shown once on first launch</span>
+        <button type="button" class="btn btn-primary btn-sm" id="btnWelcomeStart" data-i18n="welcomeStart">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE 6-STEP SPOTLIGHT TOUR ==================== -->
+  <div class="tour-overlay hidden" id="tourOverlay" role="dialog" aria-modal="true" aria-label="Interactive Guide">
+    <div class="tour-spotlight" id="tourSpot" aria-hidden="true"></div>
+    <div class="tour-card" id="tourCard">
+      <div class="tour-head">
+        <span class="mono badge-soft" id="tourStepBadge">1 / 6</span>
+        <button type="button" class="tour-skip-btn" id="btnTourSkip" data-i18n="tourSkip">Lewati</button>
+      </div>
+      <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+      <h3 class="tour-title" id="tourTitle"></h3>
+      <p class="tour-desc" id="tourDesc"></p>
+      <p class="tour-tip" id="tourTip"></p>
+      <div class="tour-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="btnTourPrev" data-i18n="tourPrev">Kembali</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnTourNext">Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/ak820-data.js"></script>
+  <script src="./js/ajazz-engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Build caches & compiled release artifacts (publish binaries via GitHub Releases)
+src-tauri/target/
+src-tauri/gen/schemas/
+Ajazz AK820 Studio.exe
+Ajazz AK820 Monochrome Studio.exe
+Ajazz AK820 Monochrome.exe
+WebView2Loader.dll
+*.exe
+*.dll
+*.zip
+
+# Internal AI/session notes (keep local)
+CONTEXT.md
+
+# Runtime outputs, dumps, logs, and secrets
+selftest_output.json
+*.dmp
+*.log
+.env
+.env.*
+*.key
+*.pem
+
+# OS clutter
+.DS_Store
+Thumbs.db
