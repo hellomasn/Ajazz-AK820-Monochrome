@@ -1,4 +1,3 @@
-/* Verified official Ajazz AK820 Monochrome (VID 0x1A2C / PID 0x6E81) hardware tables & v2.1 i18n */
 (function (root) {
   'use strict';
 

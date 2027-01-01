@@ -103,12 +103,10 @@ struct SendHandle(HANDLE);
 unsafe impl Send for SendHandle {}
 unsafe impl Sync for SendHandle {}
 
-/// Per-device I/O handles protected by their own Mutex so global device map
-/// NEVER deadlocks hotplug checks or UI thread during slow USB writes.
 struct IoHandles {
-    /// Opened with FILE_FLAG_OVERLAPPED for timed non-blocking WriteFile
+
     write_handle: SendHandle,
-    /// Opened synchronously specifically for HidD_GetFeature / HidD_SetFeature
+
     feature_handle: SendHandle,
     out_len: usize,
     feat_len: usize,
@@ -230,8 +228,6 @@ impl HidManager {
             return Err("Refused to open non-AK820 control HID interface".to_string());
         }
 
-        // Open write handle WITH FILE_FLAG_OVERLAPPED so writes have strict timeout
-        // and can NEVER deadlock kernel I/O or UI thread.
         let write_h = unsafe {
             CreateFileW(
                 info.path_wide.as_ptr(),
@@ -248,7 +244,6 @@ impl HidManager {
             return Err(format!("CreateFileW failed for write handle (err={})", err));
         }
 
-        // Open separate synchronous handle for HidD_GetFeature / HidD_SetFeature
         let feat_h = unsafe {
             CreateFileW(
                 info.path_wide.as_ptr(),
@@ -409,8 +404,6 @@ impl HidManager {
             .ok_or_else(|| format!("Device not open: {}", id))
     }
 
-    /// Overlapped WriteFile with strict 2000ms timeout + CancelIoEx cleanup.
-    /// Does NOT hold the global open_devices lock during USB transfer!
     pub fn send_report(&self, app: &AppHandle, id: &str, report_id: u8, data: &[u8]) -> Result<(), String> {
         let io_arc = self.get_io_arc(app, id)?;
         let io = io_arc.lock().map_err(|_| "HID write lock poisoned".to_string())?;
@@ -470,7 +463,7 @@ impl HidManager {
                         Err(format!("WriteFile overlapped failed (err={})", gerr))
                     }
                 } else {
-                    // Hard timeout: cancel pending IRP cleanly so buffer isn't referenced after return
+
                     unsafe {
                         CancelIoEx(io.write_handle.0, &ov);
                         let _ = WaitForSingleObject(ev, 500);
@@ -563,7 +556,6 @@ impl HidManager {
     }
 }
 
-/// Standalone live handle & feature-report verification for --selftest (read-only, zero writes)
 pub fn selftest_open_and_read_firmware(dev: &HidDeviceInfo) -> (bool, bool, String) {
     unsafe {
         let wh = CreateFileW(
@@ -803,7 +795,6 @@ pub fn enumerate_ajazz_devices() -> Vec<HidDeviceInfo> {
     out
 }
 
-/// Finds Ajazz AK820 Consumer Control HID collection (COL01: UsagePage 0x000C, Usage 0x0001).
 fn find_ajazz_consumer_control() -> Option<(Vec<u16>, usize)> {
     unsafe {
         let mut hid_guid = std::mem::zeroed();
@@ -924,9 +915,6 @@ fn find_ajazz_consumer_control() -> Option<(Vec<u16>, usize)> {
     }
 }
 
-/// Strictly read-only Overlapped HID listener for the AK820 rotary volume knob.
-/// Opens Consumer Control (COL01) with GENERIC_READ only so Windows volume control is never disrupted.
-/// When unplugged, sleeps on `wake_ev` (WM_DEVICECHANGE / manual refresh) for 0% idle polling.
 pub fn spawn_consumer_knob_monitor(app: AppHandle, wake_ev: isize) {
     thread::spawn(move || {
         let wait_for_wake = || {
@@ -1063,7 +1051,6 @@ pub fn spawn_consumer_knob_monitor(app: AppHandle, wake_ev: isize) {
     });
 }
 
-/// Minimal read-only Windows CoreAudio COM reader for Master Volume (0..100) & Mute state.
 pub fn read_windows_master_mute() -> Option<(u8, bool)> {
     const CLSID_MM_DEVICE_ENUMERATOR: GUID = GUID {
         data1: 0xBCDE_0395,
@@ -1100,7 +1087,7 @@ pub fn read_windows_master_mute() -> Option<(u8, bool)> {
         }
 
         let hr_init = CoInitializeEx(null(), COINIT_MULTITHREADED as u32);
-        let should_uninit = hr_init == 0 || hr_init == 1; // S_OK or S_FALSE
+        let should_uninit = hr_init == 0 || hr_init == 1;
 
         let mut enum_ptr: *mut c_void = null_mut();
         let hr = CoCreateInstance(
@@ -1164,8 +1151,6 @@ struct WindowsAudioPayload {
     muted: bool,
 }
 
-/// Zero-polling real-time Windows CoreAudio volume & mute monitor using
-/// IAudioEndpointVolumeCallback + IMMNotificationClient (auto-rebinds on default device change).
 pub fn spawn_windows_audio_monitor(app: AppHandle) {
     const CLSID_MM_DEVICE_ENUMERATOR: GUID = GUID {
         data1: 0xBCDE_0395,
@@ -1241,7 +1226,7 @@ pub fn spawn_windows_audio_monitor(app: AppHandle) {
         ppv: *mut *mut c_void,
     ) -> i32 {
         if ppv.is_null() {
-            return 0x8000_4003u32 as i32; // E_POINTER
+            return 0x8000_4003u32 as i32;
         }
         if !riid.is_null() && (guid_eq(&*riid, &IID_IUNKNOWN) || guid_eq(&*riid, &IID_IAUDIO_ENDPOINT_VOLUME_CALLBACK)) {
             vol_add_ref(this);

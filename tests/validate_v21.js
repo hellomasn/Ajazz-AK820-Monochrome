@@ -58,7 +58,6 @@ const staleFonts = fontFiles.filter(f => /JetBrains/i.test(f));
 if (staleFonts.length) { console.error('STALE UNUSED FONTS FOUND:', staleFonts); process.exit(1); }
 console.log('[PASS] Zero GPU blur, unified Plus Jakarta Sans, zero stale JetBrainsMono fonts, zero external URLs across all 5 frontend files, pure GPU @keyframes');
 
-// Version parity across Cargo.toml, tauri.conf.json, AjazzSetup.cs, and index.html
 const cargoVerMatch = cargoToml.match(/^version\s*=\s*"([^"]+)"/m);
 const setupVerMatch = setupCs.match(/public\s+const\s+string\s+AppVersion\s*=\s*"([^"]+)"/);
 const htmlVers = [...html.matchAll(/\bv(\d+\.\d+\.\d+)\b/g)].map(m => m[1]);
@@ -96,7 +95,6 @@ if (!cargoToml.includes('tauri/custom-protocol') || !/default\s*=\s*\[\s*"custom
 }
 console.log(`[PASS] Version parity (${expectedVer}) across Cargo.toml, tauri.conf.json, AjazzSetup.cs, index.html, README.md + strict offline CSP + custom-protocol verified`);
 
-// Hardware table & HID label completeness
 if (DATA.EVENT_CODE_TO_HID.IntlBackslash !== 100) {
   console.error('MISSING IntlBackslash -> 100 mapping');
   process.exit(1);
@@ -126,7 +124,6 @@ if (missingLabels.length) {
 }
 console.log('[PASS] All HID codes across LAYOUT/STD/MEDIA/SHORTCUT/EVENT_CODE_TO_HID mapped in HID_TO_LABEL');
 
-// Backlight CSS animation coverage
 for (const m of DATA.BACKLIGHT_MODES) {
   if (!noComments.includes(`data-anim="${m.anim}"`)) {
     console.error('MISSING CSS data-anim rule for:', m);
@@ -135,7 +132,6 @@ for (const m of DATA.BACKLIGHT_MODES) {
 }
 console.log(`[PASS] All ${DATA.BACKLIGHT_MODES.length} backlight modes have matching CSS data-anim rules`);
 
-// Regression guard: glider & rail span elements must not collapse to inline 0x0
 for (const cls of ['\\.detent-glider-inner', '\\.ui-hover-glider', '\\.ui-active-glider', '\\.ui-rail-bar']) {
   const m = noComments.match(new RegExp(cls + '\\s*\\{([^}]+)\\}'));
   if (!m || !/(display\s*:\s*block|position\s*:\s*absolute)/i.test(m[1])) {
@@ -145,7 +141,6 @@ for (const cls of ['\\.detent-glider-inner', '\\.ui-hover-glider', '\\.ui-active
 }
 console.log('[PASS] Glider & rail span regression guards verified (.detent-glider-inner, .ui-hover-glider, .ui-active-glider, .ui-rail-bar)');
 
-// Regression guard: .header-toast-msg must never shrink to 0px inside width:0 flex body
 const toastMsgMatch = noComments.match(/\.header-toast-msg\s*\{([^}]+)\}/);
 if (!toastMsgMatch || !/(flex\s*:\s*0\s+0\s+auto|flex-shrink\s*:\s*0)/i.test(toastMsgMatch[1])) {
   console.error('MISSING flex: 0 0 auto / flex-shrink: 0 on .header-toast-msg — toast can collapse to 0px!');
@@ -153,7 +148,6 @@ if (!toastMsgMatch || !/(flex\s*:\s*0\s+0\s+auto|flex-shrink\s*:\s*0)/i.test(toa
 }
 console.log('[PASS] Header toast flex-shrink regression guard verified (.header-toast-msg)');
 
-// Regression guard: native SC_KEYMENU deadlock guard, anti-hook mitigation, and UI-ready watchdog handshake
 const mainRs = fs.readFileSync(path.join(root, 'src-tauri', 'src', 'main.rs'), 'utf8');
 if (!mainRs.includes('safe_wndproc') || !mainRs.includes('SC_KEYMENU')) {
   console.error('MISSING safe_wndproc / SC_KEYMENU deadlock guard in src-tauri/src/main.rs');
@@ -177,7 +171,6 @@ if (!hidRs.includes('info.product_id != AJAZZ_PRODUCT_ID') || !hidRs.includes('a
 }
 console.log('[PASS] Native safety guards verified (SC_KEYMENU, ProcessExtensionPointDisablePolicy, app_ui_ready, PID 0x6E81 Rust guard, watchdog exe name)');
 
-// Regression guard: APP_VERSION parity & GitHub privacy checks
 const appVerMatch = appJs.match(/const\s+APP_VERSION\s*=\s*'([^']+)'/);
 if (!appVerMatch || appVerMatch[1] !== expectedVer) {
   console.error('VERSION MISMATCH app.js APP_VERSION:', appVerMatch && appVerMatch[1], 'expected:', expectedVer);
@@ -198,7 +191,6 @@ if (/(AIza[0-9A-Za-z\-_]{20,}|sk-[0-9A-Za-z]{20,}|ghp_[0-9A-Za-z]{20,}|github_pa
 }
 console.log(`[PASS] APP_VERSION parity (${appVerMatch[1]}) & GitHub privacy guards verified (zero phone/WhatsApp, local C:\\Users paths, or API tokens)`);
 
-// Regression guard: anti-clipping line-height on all text-overflow: ellipsis selectors
 const badEllipsis = [];
 for (const m of noComments.matchAll(/([^{}]+)\{([^{}]*text-overflow\s*:\s*ellipsis[^{}]*)\}/gi)) {
   const sel = m[1].trim().replace(/\s+/g, ' ');
@@ -212,4 +204,3 @@ if (badEllipsis.length) {
   process.exit(1);
 }
 console.log('[PASS] Anti-clipping line-height guard verified on all text-overflow: ellipsis selectors');
-

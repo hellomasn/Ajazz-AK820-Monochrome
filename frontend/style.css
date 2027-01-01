@@ -1,6 +1,3 @@
-/* ==========================================================================
-   LOCAL OFFLINE FONT — UNIFIED PLUS JAKARTA SANS (100% APP-WIDE)
-   ========================================================================== */
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
@@ -19,14 +16,9 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ==========================================================================
-   AJAZZ AK820 STUDIO v2.1.5 — OFFICIAL hellomasn MONOCHROME DOFF DESIGN SYSTEM
-   UNIFORM PRECISION GRID | PIXEL-MEASURED SLIDING GLIDERS | STUDIO SLIDERS
-   WHITE AK820 DECK | MINIMALIST +/-/MUTE KNOB | UNIFIED PLUS JAKARTA SANS
-   ========================================================================== */
 :root,
 :root[data-theme="dark"] {
-  /* Fluid Responsive Proportions (balanced from 1160px up to 2560x1440+) */
+
   --sb-w: clamp(244px, 16vw, 296px);
   --head-h: clamp(58px, 5.4vh, 68px);
   --ws-px: clamp(18px, 1.5vw, 28px);
@@ -34,14 +26,12 @@
   --grid-gap: clamp(12px, 1vw, 18px);
   --card-bar-h: clamp(42px, 4.1vh, 48px);
 
-  /* Uniform Control Heights */
   --nav-h: clamp(36px, 3.9vh, 42px);
   --ctrl-h: clamp(34px, 3.3vh, 38px);
   --ctrl-sm-h: clamp(28px, 2.8vh, 32px);
   --tile-h: clamp(42px, 4.2vh, 50px);
   --row-h: clamp(40px, 4.1vh, 48px);
 
-  /* Concentric Precision Radii (R_outer = R_inner + padding) */
   --r-card: 12px;
   --r-panel: 12px;
   --r-track: 10px;
@@ -49,7 +39,6 @@
   --r-chip: 6px;
   --r-key: 5px;
 
-  /* Pure Neutral Monochrome Dark Palette (4 Unified Levels + 1 Single Hover) */
   --bg-canvas: #101010;
   --bg-tray: #101010;
   --bg-panel: #161616;
@@ -83,7 +72,6 @@
   --mode-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
   --mode-active-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.32);
 
-  /* Neutral Monochrome Status (zero warm/colored tint) */
   --toast-warn-bg: #242424;
   --toast-warn-border: #5E5E5E;
   --toast-warn-ink: #F2F2F2;
@@ -97,7 +85,7 @@
 }
 
 :root[data-theme="light"] {
-  /* Pure Neutral Monochrome Light Palette (4 Unified Levels + 1 Single Hover) */
+
   --bg-canvas: #F2F2F2;
   --bg-tray: #EAEAEA;
   --bg-panel: #E8E8E8;
@@ -139,9 +127,6 @@
   --shadow-modal: 0 24px 54px rgba(0, 0, 0, 0.18);
 }
 
-/* ==========================================================================
-   BASE RESET & PRECISION TYPOGRAPHY
-   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -167,7 +152,6 @@ body {
   flex-direction: column;
 }
 
-/* Frameless Custom Titlebar (zero double app branding) */
 .titlebar {
   height: 30px;
   flex-shrink: 0;
@@ -242,9 +226,6 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ==========================================================================
-   2-COLUMN ARCHITECTURAL DESKTOP SHELL
-   ========================================================================== */
 .app-shell {
   display: grid;
   grid-template-columns: var(--sb-w) 1fr;
@@ -254,7 +235,6 @@ body {
   overflow: hidden;
 }
 
-/* ==================== LEFT SIDEBAR ==================== */
 .sidebar {
   background: var(--bg-surface);
   border-right: 1px solid var(--line);
@@ -429,7 +409,6 @@ body {
   color: var(--ink);
 }
 
-/* Uniform Sliding Pill Gliders for BOTH Navigasi & Profil Keyboard */
 .sb-nav,
 .sb-profiles {
   position: relative;
@@ -598,7 +577,6 @@ body {
   background: rgba(128, 128, 128, 0.18);
 }
 
-/* Sidebar Pinned Footer (100% Harmonious Monochrome) */
 .sidebar-foot {
   flex-shrink: 0;
   padding: 12px;
@@ -758,9 +736,6 @@ body {
   border-color: transparent;
 }
 
-/* ==========================================================================
-   RIGHT MAIN COLUMN & UNIFORM HEADER
-   ========================================================================== */
 .main-col {
   display: flex;
   flex-direction: column;
@@ -851,9 +826,6 @@ body {
   background: var(--bg-surface);
 }
 
-/* ==========================================================================
-   UNIFORM PRECISION BUTTONS & SLIDING SEGMENTED TRACKS
-   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -904,7 +876,6 @@ body {
   border-color: var(--primary-bg);
 }
 
-/* Uniform Monochrome Danger Buttons (only for active recording / confirm delete modals) */
 .btn-outline-danger {
   background: var(--bg-surface);
   color: var(--ink-sub);
@@ -925,7 +896,6 @@ body {
   background: var(--primary-hover);
 }
 
-/* Unified Reusable Konsep C Active / Magnetic Hover Gliders & Inset Rail Bars */
 .ui-hover-glider {
   position: absolute;
   top: 0;
@@ -1029,7 +999,6 @@ body {
   height: 2px;
 }
 
-/* Pixel-Measured Sliding Pill Track (.btn-group + .tab-glider — Konsep C) */
 .btn-group {
   position: relative;
   display: inline-grid;
@@ -1102,9 +1071,6 @@ body {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   WORKSPACE & 12-COLUMN PRECISION GRID SYSTEM
-   ========================================================================== */
 .workspace {
   flex: 1;
   min-height: 0;
@@ -1137,7 +1103,6 @@ body {
 .col-6 { grid-column: span 6; min-height: 0; }
 .col-8 { grid-column: span 8; min-height: 0; }
 
-/* Unified Card Structure */
 .card {
   width: 100%;
   background: var(--bg-surface);
@@ -1220,9 +1185,6 @@ body {
   margin-bottom: 10px;
 }
 
-/* ==========================================================================
-   2K PHOTOREALISTIC WHITE AJAZZ AK820 (3-PASS OPTICAL LED + 3D CNC KNOB)
-   ========================================================================== */
 .kb-card { flex-shrink: 0; }
 
 .kb-tray {
@@ -1306,7 +1268,6 @@ body {
   --knob-ink: #14161A;
 }
 
-/* Secret Double-Click White Body Tone Presets (Default: balanced / B) */
 .kb-chassis.kb-photo-stage[data-edition="white"][data-white-tone="dim"] {
   --kb-photo-filter: brightness(0.76) contrast(1.11) saturate(0.92);
   --inner-filter: brightness(0.76) contrast(1.11) saturate(0.92);
@@ -1404,7 +1365,6 @@ body {
   transition: filter 180ms ease;
 }
 
-/* True Per-Key Optical LED Canvases (480x200, 'lighten' max-blend = zero green shift, zero fog) */
 .kb-cv {
   position: absolute;
   inset: 0;
@@ -1442,7 +1402,6 @@ body {
   mask-image: url('./images/ak820-legend-mask.png');
 }
 
-/* REAL HARDWARE OFF STATE (Brightness Level 1 = 0% LED OFF) & CLEAN UNLIT REMAP VIEW */
 .kb-chassis.is-led-off .kb-cv,
 .kb-chassis.is-led-off .k-sel-lit,
 .kb-chassis.is-led-off .k-press-lit,
@@ -1452,7 +1411,6 @@ body {
   opacity: 0 !important;
 }
 
-/* Caps Lock Hardware Indicator LED (C dot) */
 .kb-caps-dot {
   position: absolute;
   left: 90.42%;
@@ -1472,7 +1430,6 @@ body {
   opacity: 1;
 }
 
-/* Zero-Rim Hit Layer & Approved "Bayangan" Multiply AO Key Press */
 .kb-hit-layer {
   position: absolute;
   inset: 0;
@@ -1501,7 +1458,6 @@ body {
   cursor: not-allowed;
 }
 
-/* Approved "Dalam Halus" Feathered Inner Dish Push (outer crevices stay 100% locked!) */
 .k-inner-push {
   position: absolute;
   inset: 0;
@@ -1540,7 +1496,6 @@ body {
   will-change: opacity;
 }
 
-/* Approved "Dalam Halus" Overhead AO Depth Shade strictly inside keycap plastic */
 .k-ao {
   position: absolute;
   inset: 0;
@@ -1569,7 +1524,6 @@ body {
   opacity: 1;
 }
 
-/* Approved "Timbul + Tepi" 3D Upward Lift Selected Key (Remap tab only) */
 .k-sel-lift {
   position: absolute;
   inset: 0;
@@ -1688,7 +1642,6 @@ body {
   display: none;
 }
 
-/* Bespoke 100% Symmetrical 3D Brushed-Aluminum CNC Knob (Fast Cross-Fade) */
 .kb-knob-btn {
   position: absolute;
   left: 91.588%;
@@ -1755,7 +1708,6 @@ body {
   pointer-events: none;
 }
 
-/* PURE OPACITY cross-fade — zero scale() transform so digits never micro-jitter */
 .knob-sound-layer {
   position: absolute;
   inset: 0;
@@ -1851,7 +1803,6 @@ body {
   opacity: 1;
 }
 
-/* Integrated Remap Footer inside Keyboard Card */
 .kb-footer {
   height: clamp(42px, 4.3vh, 48px);
   flex-shrink: 0;
@@ -1952,7 +1903,6 @@ body {
   font-weight: 600;
 }
 
-/* 19-Mode Per-Key Optical LED Engine (Canvas 'lighten' compositing) */
 .kb-chassis.kb-photo-stage[data-anim="static"] .kb-cv,
 .kb-chassis.kb-photo-stage[data-anim="breath"] .kb-cv,
 .kb-chassis.kb-photo-stage[data-anim="wave-lr"] .kb-cv,
@@ -1975,9 +1925,6 @@ body {
   will-change: opacity;
 }
 
-/* ==========================================================================
-   STEP 2 PICKER CARD (REMAP TAB)
-   ========================================================================== */
 .picker-card { flex: 1; min-height: 0; }
 
 .picker-body {
@@ -2116,7 +2063,6 @@ body {
   font-weight: 700;
 }
 
-/* Uniform Symmetric Grids (5x4 Media, 4x4 Shortcuts, 3-col Macro Bind — Konsep C Panel) */
 .grid-media {
   position: relative;
   display: grid;
@@ -2224,7 +2170,6 @@ body {
   opacity: 1;
 }
 
-/* Shortcut Builder Column */
 .sc-split { align-items: stretch; }
 .sc-presets-col, .sc-custom-col { display: flex; flex-direction: column; }
 
@@ -2334,9 +2279,6 @@ body {
   gap: 12px;
 }
 
-/* ==========================================================================
-   LIGHTING TAB (8-COL KONSEP C QUIET RAIL + 4-COL SOLID PILL DETENT SCRUBBER)
-   ========================================================================== */
 .lighting-grid { flex: 1; }
 .light-modes-body { overflow-y: auto; }
 
@@ -2375,7 +2317,6 @@ body {
     height 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Cleanly inset vertical accent bar — 6px gap from outer border */
 .mode-rail-bar {
   position: absolute;
   left: 6px;
@@ -2485,7 +2426,6 @@ body {
   overflow-y: auto;
 }
 
-/* Magnetic Detent Solid-Pill Scrubber (Click OR Press-Hold-Drag — Zero Scroll) */
 .ctrl-block {
   display: flex;
   flex-direction: column;
@@ -2614,9 +2554,6 @@ body {
 
 .ctrl-block.is-disabled .ctrl-val { color: var(--ink-muted); }
 
-/* ==========================================================================
-   MACRO EDITOR TAB (4-COL LIST + 8-COL 3-STEP EDITOR)
-   ========================================================================== */
 .macro-grid { flex: 1; }
 .macro-list-body { overflow-y: auto; }
 .macro-list {
@@ -2914,9 +2851,6 @@ input[type="number"] {
 .table-empty { padding: 36px 16px; text-align: center; color: var(--ink-muted); font-size: 12px; }
 .macro-ed-footer { font-size: 11px; }
 
-/* ==========================================================================
-   SETTINGS TAB (SYMMETRIC 2x2 MONOCHROME BENTO + hellomasn CREATOR CARD)
-   ========================================================================== */
 .settings-grid {
   height: auto;
   align-content: start;
@@ -2956,7 +2890,6 @@ input[type="number"] {
 .kv-v { font-size: clamp(12px, 0.78vw, 13px); font-weight: 600; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 .kv-inline { display: inline-flex; align-items: center; gap: 8px; }
 
-/* About & Creator (hellomasn) & Factory Reset Twin Mirror Cards */
 .creator-pad,
 .reset-pad {
   display: grid;
@@ -3104,9 +3037,6 @@ input[type="number"] {
   color: var(--ink-sub);
 }
 
-/* ==========================================================================
-   MODAL & TOAST
-   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -3144,7 +3074,6 @@ input[type="number"] {
   gap: 8px;
 }
 
-/* hellomasn Services Overlay */
 .services-modal-box { max-width: 640px; }
 .services-modal-head { height: auto; padding: 18px 22px; justify-content: space-between; align-items: center; gap: 14px; }
 .services-modal-head .modal-title { text-box-trim: trim-both; text-box-edge: cap alphabetic; font-size: 16.5px; font-weight: 700; line-height: 1.15; margin: 0; }
@@ -3214,7 +3143,6 @@ input[type="number"] {
 }
 .services-modal-foot .btn-sm { height: 36px; padding: 0 18px; font-size: 13px; }
 
-/* First-Launch Welcome Overlay */
 .welcome-modal-box { max-width: 580px; }
 .welcome-modal-head { height: auto; padding: 18px 22px; justify-content: space-between; align-items: center; gap: 14px; }
 .welcome-hm-box, .welcome-hm-svg { height: 30px; width: auto; }
@@ -3238,7 +3166,6 @@ input[type="number"] {
 .welcome-once-note { font-size: 12px; line-height: 1.35; color: var(--ink-muted); }
 .welcome-modal-foot .btn-sm { height: 36px; padding: 0 20px; font-size: 13px; }
 
-/* Interactive 6-Step Spotlight Tour (Zero Backdrop-Filter) */
 .tour-overlay { position: fixed; inset: 0; z-index: 950; }
 .tour-spotlight {
   position: fixed;
@@ -3306,7 +3233,6 @@ input[type="number"] {
 .tour-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .tour-foot .btn-sm { height: 36px; padding: 0 16px; font-size: 13px; }
 
-/* Optical Vertical Centering for Plus Jakarta Sans Fixed-Height Single-Line Boxes */
 .prof-count,
 .key-chip,
 .act-pill,
@@ -3329,7 +3255,6 @@ input[type="number"] {
   text-box-edge: cap alphabetic;
 }
 
-/* Unified Gaya A Morphing Hub: Rounded-Square ? Tutorial Button <-> Inverted Notification Pill */
 .header-toast {
   position: relative;
   height: 36px;

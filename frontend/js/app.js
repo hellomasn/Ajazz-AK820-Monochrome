@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Ajazz AK820 Monochrome Studio v2.1 — Structured Precision Controller
-   - Exact real hardware brightness mapping (1=Off 0%, 2=25%, 3=50%, 4=75%, 5=100%)
-   - 19 distinct Ice-Blue visual simulations
-   - Smart profile diff + strict sync lock + debounced lighting writes
-   ========================================================================== */
 (function () {
   'use strict';
 
@@ -50,7 +44,6 @@
     el.setAttribute('aria-label', isNotif ? t('toastDismissTitle') : t('tourBtnTitle'));
   }
 
-  // REAL AK820 hardware brightness levels (1 => byte 0 = LED OFF!)
   const BRIGHTNESS_OPACITY = [0.0, 0.30, 0.58, 0.82, 1.0];
   const SPEED_MULT = [0.45, 0.70, 1.00, 1.45, 2.05];
   const STAR_SPEED_CPS = [1.05, 1.30, 1.58, 1.92, 2.38];
@@ -77,7 +70,6 @@
     '/': [56, 0], '?': [56, 1]
   };
 
-  // Crisp pure-ASCII / balanced short labels for 105-key Standard Picker (zero Unicode clipping)
   const STD_SHORT_LABELS = {
     83: 'Num', 84: 'N/', 85: 'N*', 86: 'N-', 87: 'N+', 88: 'NEnt',
     89: 'N1', 90: 'N2', 91: 'N3', 92: 'N4', 93: 'N5',
@@ -89,7 +81,6 @@
   const $ = (id) => document.getElementById(id);
   const engine = new AjazzStudioEngine();
 
-  // ==================== STATE FACTORY & STORAGE ====================
   function clampInt(val, min, max, fallback) {
     const n = parseInt(val, 10);
     if (Number.isNaN(n)) return fallback;
@@ -201,7 +192,7 @@
           lang: '', type: 1, code1, code2, code3: 0
         };
       }
-      // type === 2 (macro binding)
+
       if (!Number.isInteger(k.code2) || k.code2 < 0 || k.code2 >= macroCount) return fallback;
       if (macroUsed >= DATA.MAX_MACRO_SHORTCUTS) return fallback;
       macroUsed++;
@@ -227,7 +218,7 @@
           keys: Boolean(parsed.pendingSync.keys)
         };
       }
-      // Parse macros FIRST so profile macro references can be validated against base.macros.length
+
       if (Array.isArray(parsed.macros)) {
         base.macros = parsed.macros
           .filter((m) => m && typeof m.name === 'string')
@@ -279,7 +270,6 @@
     }
   }
 
-  // ==================== RUNTIME STATE ====================
   let state = loadState();
   let activeTab = 'remap';
   let activeCat = 'standard';
@@ -342,7 +332,6 @@
   const posByCode = new Map();
   let pressLitByPos = [];
 
-  // ===== TRUE PER-KEY 480x200 OPTICAL LED ENGINE (82-KEY PHYSICAL GEOMETRY) =====
   const LED_CW = 480;
   const LED_CH = 200;
   const LED_PXU_X = LED_CW * PHOTO_UX / 100;
@@ -351,28 +340,26 @@
   const LED_BOUNCE_PAD = 0.28 * LED_PXU_X;
   const LED_TWO_PI = Math.PI * 2;
 
-  // Mode 13 (Marquee): Exact 82-key CCW inward rectangular spiral starting at Del -> ending at U/I/O/J/K/L core
   const MARQUEE_ORDER = [
-    76, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 41, // Row 0 R->L: Del -> Esc (14)
-    53, 43, 57, 225, 224,                                   // Col 0 T->B: ~ -> LCtrl (5)
-    227, 226, 44, 230, 223, 228, 80, 81, 79,                // Row 5 L->R: LWin -> Right (9)
-    77, 78, 75, 74,                                         // Right edge B->T: End -> Home (4)
-    42, 46, 45, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30,     // Row 1 R->L: Bksp -> 1 (13)
-    20, 4, 29,                                              // Col 1 T->B: Q -> A -> Z (3)
-    27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82,              // Row 4 L->R: X -> Up (11)
-    40, 49,                                                 // Inner right B->T: Enter -> \ (2)
-    48, 47, 19, 18, 12, 24, 28, 23, 21, 8, 26,              // Row 2 R->L: ] -> W (11)
-    22, 7, 9, 10, 11, 13, 14, 15, 51, 52                    // Row 3 L->R: S -> ' (10)
+    76, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 41,
+    53, 43, 57, 225, 224,
+    227, 226, 44, 230, 223, 228, 80, 81, 79,
+    77, 78, 75, 74,
+    42, 46, 45, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30,
+    20, 4, 29,
+    27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82,
+    40, 49,
+    48, 47, 19, 18, 12, 24, 28, 23, 21, 8, 26,
+    22, 7, 9, 10, 11, 13, 14, 15, 51, 52
   ];
 
-  // Mode 15 (Snake Marquee): Exact continuous 82-key physical serpentine starting at Del (0 pauses, 0 phantom gaps)
   const SNAKE_ORDER = [
-    76, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 41,     // Row 0 R->L: Del -> Esc (14)
-    53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 74, // Row 1 L->R: ~ -> Bksp -> Home (15)
-    75, 49, 48, 47, 19, 18, 12, 24, 28, 23, 21, 8, 26, 20, 43,  // Row 2 R->L: PgUp -> \ -> Tab (15)
-    57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 78,        // Row 3 L->R: Caps -> Enter -> PgDn (14)
-    77, 82, 229, 56, 55, 54, 16, 17, 5, 25, 6, 27, 29, 225,     // Row 4 R->L: End -> Up -> RShift -> LShift (14)
-    224, 227, 226, 44, 230, 223, 228, 80, 81, 79                // Row 5 L->R: LCtrl -> Right (10)
+    76, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 41,
+    53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 74,
+    75, 49, 48, 47, 19, 18, 12, 24, 28, 23, 21, 8, 26, 20, 43,
+    57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 78,
+    77, 82, 229, 56, 55, 54, 16, 17, 5, 25, 6, 27, 29, 225,
+    224, 227, 226, 44, 230, 223, 228, 80, 81, 79
   ];
 
   const MARQUEE_RANK = new Map(MARQUEE_ORDER.map((code, idx) => [code, idx]));
@@ -617,10 +604,10 @@
         }
 
         case 'rotate-cw': {
-          // 03. Kincir Angin — Opposing 180° bowtie shutter wedges (TR+BL / TL+BR) around G/H/U/I (3.4s)
+
           const cyc = (p * 0.294) % 1;
           const aMod = ((k.wmAng % Math.PI) + Math.PI) % Math.PI;
-          const aRel = ((aMod - Math.PI * 0.5) + Math.PI) % Math.PI; // 0 = vertical seam, 0..pi/2 = TR+BL, pi/2..pi = BR+TL
+          const aRel = ((aMod - Math.PI * 0.5) + Math.PI) % Math.PI;
           const seam = Math.exp(-Math.pow(Math.min(aRel, Math.PI - aRel) / 0.16, 2));
           const fw = 0.26;
           const halfPi = Math.PI * 0.5;
@@ -646,35 +633,35 @@
         }
 
         case 'wave-lr': {
-          // 04. Aliran Gelombang — Smooth vertical wave gliding Left -> Right (1.53s)
+
           const u = ((k.kx / 16.45 - p * 0.65) % 1 + 1) % 1;
           v = Math.pow(0.5 + 0.5 * Math.cos(u * LED_TWO_PI), 1.35);
           break;
         }
 
         case 'stream-rl': {
-          // 05. Cahaya Mengalir — Vertical split wave expanding Left & Right from I/O/P/L/K (1.30s)
+
           const u = ((Math.abs(k.kx - 10.2) / 11.5 - p * 0.77) % 1 + 1) % 1;
           v = Math.pow(0.5 + 0.5 * Math.cos(u * LED_TWO_PI), 1.45);
           break;
         }
 
         case 'diag-tl': {
-          // 06. Aliran Diagonal — Two opposing dark fan-blade shadows rotating CW simultaneously
+
           const w = 0.5 + 0.5 * Math.cos(2 * (k.pfAng - p * 1.45));
           v = Math.pow(w, 1.65);
           break;
         }
 
         case 'ripple-out': {
-          // 07. Riak Air — Auto-animated concentric ripples dispersing outward from center-right I/O/P/K/L
+
           const u = ((k.wrDist * 1.15 - p * 0.72) % 1 + 1) % 1;
           v = Math.pow(0.5 + 0.5 * Math.cos(u * LED_TWO_PI), 1.45);
           break;
         }
 
         case 'sparkle-fast': {
-          // 08. Kilau Titik — Reactive twin full-height vertical column curtains shooting left & right
+
           v = 0;
           for (let ci = 0; ci < ledColWalls.length; ci++) {
             const cw = ledColWalls[ci];
@@ -688,7 +675,7 @@
         }
 
         case 'reactive-key': {
-          // 09. Nyala Ditekan — One-shot flowing horizontal single-row pulse (never stays stuck lit when held)
+
           v = 0;
           for (let bi = 0; bi < ledBeams.length; bi++) {
             const bm = ledBeams[bi];
@@ -703,12 +690,12 @@
         }
 
         case 'reactive-trail':
-          // 10. Jejak Salju — Reactive single-key bright glow + smooth fade (idle dark)
+
           v = ledReactiveKey[i];
           break;
 
         case 'ripple-in': {
-          // 11. Riak Tombol — Inverted Dot Sparkle: idle 100% lit, press sends compact subtle shadow waves L & R
+
           let dark = ledReactiveKey[i] * 0.62;
           for (let ri = 0; ri < ledRipples.length; ri++) {
             const rp = ledRipples[ri];
@@ -723,7 +710,7 @@
         }
 
         case 'blossom': {
-          // 12. Mekar — Fast 3.6s 3-row sweeping block (Top L->R, Bottom R->L, Top L->R) -> U/I/O/J/K/L core -> boom & wipe
+
           const cyc = (p * 0.275) % 1;
           const coreBox = Math.exp(-Math.pow((k.kx - 9.0) / 2.35, 4) - Math.pow((k.ky - 2.55) / 1.45, 4));
           if (cyc < 0.70) {
@@ -755,7 +742,7 @@
         }
 
         case 'marquee': {
-          // 13. Lampu Berjalan — 5.2s exact 82-key CCW inward spiral snake from Del -> U/I/O/J/K/L core -> boom & wipe
+
           const cyc = (p * 0.192) % 1;
           const coreBox = Math.exp(-Math.pow((k.kx - 9.0) / 2.35, 4) - Math.pow((k.ky - 2.55) / 1.45, 4));
           if (cyc < 0.64) {
@@ -781,7 +768,7 @@
         }
 
         case 'rotate-ccw': {
-          // 14. Badai Putar — 4.2s twin opposing 180° spiral arms tightening into center -> burst
+
           const cyc = (p * 0.238) % 1;
           if (cyc < 0.72) {
             const prog = cyc / 0.72;
@@ -804,7 +791,7 @@
         }
 
         case 'snake': {
-          // 15. Ular Berjalan — Continuous 82-key serpentine always starting cleanly at Del (top), zero wrap ghost on lap 1
+
           const rawHead = p * 34.5;
           const head = rawHead % 82;
           const dist = rawHead < 82 ? (rawHead - k.snakePos) : ((head - k.snakePos + 82) % 82);
@@ -815,7 +802,7 @@
         }
 
         case 'starry': {
-          // 16. Berbintang — Smooth organic breathing twinkle across ~80% lit keyboard
+
           const u = (ledStarPhase + k.starPh) % 1;
           const wave = 0.5 + 0.5 * Math.cos(u * LED_TWO_PI);
           v = wave < 0.10 ? 0 : Math.pow((wave - 0.10) / 0.90, 0.72);
@@ -823,7 +810,7 @@
         }
 
         case 'wave-tb': {
-          // 17. Arus Vertikal — 4.2s opposing even/odd row comets reversing direction
+
           const cyc = (p * 0.476) % 2;
           const rev = cyc >= 1;
           const t = rev ? (cyc - 1) : cyc;
@@ -835,7 +822,7 @@
         }
 
         case 'diag-tr': {
-          // 18. Geser Diagonal — Solid ~55%-wide diagonal curtain alternating / and \
+
           const cyc = (p * 0.62) % 2;
           const isBack = cyc >= 1;
           const t = isBack ? (cyc - 1) : cyc;
@@ -849,7 +836,7 @@
         }
 
         case 'sine': {
-          // 19. Gelombang Sinus — Thick ~3.2-row Sine ribbon moving Right -> Left
+
           const sinRow = 2.6 + 2.35 * Math.sin((k.kx / 11.5) * LED_TWO_PI + p * 3.45);
           const dRow = Math.abs(k.ky - sinRow);
           v = dRow < 1.35 ? 1.0 : (dRow < 2.45 ? Math.cos(((dRow - 1.35) / 1.10) * (Math.PI / 2)) : 0);
@@ -1297,7 +1284,6 @@
     syncGliderToActive($('macroDelayModeGroup'), '.tab-glider', 'button.active', forceInstant);
   }
 
-  // ==================== HELPERS ====================
   function t(key) {
     const dict = DATA.I18N[state.lang] || DATA.I18N.id;
     return dict[key] !== undefined ? dict[key] : key;
@@ -1554,7 +1540,6 @@
     if (r) r(result);
   }
 
-  // ==================== THEME, I18N & PAGE HEADER ====================
   function syncWelcomeControls() {
     const langCode = $('welcomeLangCode');
     const langBtn = $('btnWelcomeLang');
@@ -1712,7 +1697,6 @@
     requestAnimationFrame(() => syncAllGliders('always'));
   }
 
-  // ==================== CONNECTION STATUS ====================
   function updateConnectionUI() {
     const pill = $('connPill');
     const txt = $('connText');
@@ -1828,7 +1812,6 @@
     }
   }
 
-  // ==================== PROFILES (UNIFORM WITH SIDEBAR NAV + SLIDING GLIDER) ====================
   function ensureProfileRows(group) {
     if (group.dataset.count === String(state.profiles.length)) return;
     group.dataset.count = String(state.profiles.length);
@@ -2106,7 +2089,6 @@
     }
   }
 
-  // ==================== 2K PHOTOREALISTIC 82-KEY AK820 STAGE ====================
   function buildKeyboardDOM() {
     const grid = $('kbGrid');
 
@@ -2127,7 +2109,6 @@
       const wPct = k.w * PHOTO_UX;
       const hPct = k.h * PHOTO_UY;
 
-      // Hit button + Zero-Rim "Dalam Halus" Multiply AO press overlay + Remap ring/badge
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.tabIndex = -1;
@@ -2146,7 +2127,6 @@
       const bgSize = `${((100 / wPct) * 100).toFixed(2)}% ${((100 / hPct) * 100).toFixed(2)}%`;
       const bgPos = `${((lPct / (100 - wPct)) * 100).toFixed(3)}% ${((tPct / (100 - hPct)) * 100).toFixed(3)}%`;
 
-      // Approved "Dalam Halus" feathered inner dish push + synced moving legend
       const innerPush = document.createElement('span');
       innerPush.className = 'k-inner-push';
       innerPush.setAttribute('aria-hidden', 'true');
@@ -2181,7 +2161,6 @@
       ao.style.maskPosition = bgPos;
       btn.appendChild(ao);
 
-      // Approved "Timbul + Tepi" 3D lifted selected keycap (Remap tab only)
       const lift = document.createElement('span');
       lift.className = 'k-sel-lift';
       lift.setAttribute('aria-hidden', 'true');
@@ -2258,7 +2237,6 @@
 
     initLedEngine();
 
-    // Bespoke 3D Brushed-Aluminum CNC Knob (wired to real-time Windows CoreAudio)
     knobEl.title = `${t('knobLabel')} — ${t('knobSub')}`;
     updateKnobIdleDisplay();
 
@@ -2420,7 +2398,6 @@
     syncAllGliders(forceInstantGliders);
   }
 
-  // ==================== INSPECTOR & SLOT COUNTERS ====================
   function renderInspector() {
     const prof = activeProfileObj();
     const { single, macroOrSc } = countSlots(prof.keys);
@@ -2454,7 +2431,6 @@
     btnReset.disabled = isSyncing || !modified;
   }
 
-  // ==================== KEY ASSIGNMENT + SYNC ====================
   async function assignSelectedKey(binding) {
     if (isSyncing) return;
     if (isKeyTesting) {
@@ -2609,7 +2585,6 @@
     if (syncedOk) showToast(t('toastResetDone'), 'ice');
   }
 
-  // ==================== REMAP SUB-PANELS ====================
   function buildStandardPickerDOM() {
     const grid = $('stdGrid');
     grid.innerHTML = '';
@@ -2814,7 +2789,6 @@
     requestAnimationFrame(() => syncGliderToActive(grid, '.ui-active-glider', '.pick-item.is-bound'));
   }
 
-  // ==================== LIGHTING TAB (KONSEP C QUIET RAIL + MAGNETIC DETENT) ====================
   function ensureLightingModesGrid(grid) {
     if (grid.dataset.ready === '1') return;
     grid.dataset.ready = '1';
@@ -3045,7 +3019,6 @@
     const spd = clampInt(prof.light.speed, 1, 5, 3);
     const isOff = bri <= 1;
 
-    // Magnetic Detent Solid-Pill Control — Brightness
     const briLabels = t('lightBriLabels');
     const briDescs = t('lightBriDescs');
     $('valBrightness').textContent = briDescs[bri - 1];
@@ -3053,7 +3026,6 @@
     ensureSegmentedControl(briEl, 5, (val) => setLightBrightness(val));
     updateSegmentedControl(briEl, bri, 5, briLabels, false);
 
-    // Magnetic Detent Solid-Pill Control — Speed
     const spdDisabled = !meta.hasSpeed || isOff;
     const spdDescs = t('lightSpeedDescs');
     $('valSpeed').textContent = spdDisabled ? '—' : spdDescs[spd - 1];
@@ -3069,7 +3041,7 @@
   function selectLightMode(modeValue) {
     const prof = activeProfileObj();
     const mem = prof.lightMemory[modeValue] || { speed: prof.light.speed };
-    // Keep active brightness consistent across mode switches; restore lastOnBrightness when switching from OFF
+
     const bri = prof.light.brightness >= 2
       ? clampInt(prof.light.brightness, 2, 5, 5)
       : clampInt(prof.light.lastOnBrightness, 2, 5, 5);
@@ -3161,7 +3133,6 @@
     }, 55);
   }
 
-  // ==================== MACRO EDITOR ====================
   function renderMacroList() {
     const listEl = $('macroList');
     ensureHoverGlider(listEl);
@@ -3426,7 +3397,7 @@
       const hid = entry[0];
       const needShift = isUpper || entry[1] === 1;
       if (needShift) {
-        // Need 4 slots when opening Shift (ShiftDown + Down + Up + reserved ShiftUp), or 3 slots if Shift is already held (Down + Up + reserved ShiftUp)
+
         const neededWithReserve = shiftHeld ? 3 : 4;
         if (m.list.length + neededWithReserve > DATA.MAX_MACRO_ACTIONS) {
           truncated = true;
@@ -3757,7 +3728,7 @@
     isRecording = false;
     recLastTs = 0;
     const m = selectedMacroIdx >= 0 ? state.macros[selectedMacroIdx] : null;
-    // Safely close any still-held keys so AK820 never leaves stuck modifiers/keys in Windows
+
     if (m && recordedDownKeys.size > 0) {
       for (const hid of recordedDownKeys) {
         if (m.list.length >= DATA.MAX_MACRO_ACTIONS) break;
@@ -3777,7 +3748,6 @@
 
     const m = state.macros[selectedMacroIdx];
 
-    // On Windows, PrintScreen often only fires keyup in WebView2
     if (!isDown && e.code === 'PrintScreen' && !recordedDownKeys.has(hid)) {
       if (m.list.length + recordedDownKeys.size + 2 > DATA.MAX_MACRO_ACTIONS) {
         showToast(t('toastLimitActions'), 'warn');
@@ -3806,7 +3776,7 @@
 
     if (isDown) {
       if (recordedDownKeys.has(hid)) return;
-      // Reserve room for every currently held key's matching keyup + this pair
+
       if (m.list.length + recordedDownKeys.size + 2 > DATA.MAX_MACRO_ACTIONS) {
         showToast(t('toastLimitActions'), 'warn');
         if (recordedDownKeys.size === 0) stopRecording();
@@ -3814,7 +3784,7 @@
       }
       recordedDownKeys.add(hid);
     } else {
-      // Ignore orphan keyup (e.g. Space/Enter releasing the button that started recording)
+
       if (!recordedDownKeys.has(hid)) return;
       recordedDownKeys.delete(hid);
     }
@@ -3837,7 +3807,6 @@
     }
   }
 
-  // ==================== KEY TEST ====================
   function clearAllPressedVisuals() {
     ledHeldKeys.clear();
     $('kbGrid').querySelectorAll('.k-hit.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
@@ -3880,7 +3849,6 @@
     }
   }
 
-  // ==================== SETTINGS ====================
   function renderSettingsShortcuts() {
     const list = $('hwShortcutList');
     list.innerHTML = '';
@@ -3963,7 +3931,6 @@
     if (!hadError) showToast(t('toastFactoryDone'), 'ice');
   }
 
-  // ==================== NAVIGATION ====================
   function switchTab(tab) {
     if (!['remap', 'lighting', 'macros', 'settings'].includes(tab)) return;
     if (isRecording && tab !== 'macros') stopRecording();
@@ -4016,7 +3983,6 @@
     });
   }
 
-  // ==================== EVENT WIRING ====================
   function bindEvents() {
     attachMagneticHover(document.querySelector('.sb-nav'), '.sb-nav-btn', { skipSelector: '.active' });
     attachMagneticHover($('editionGroup'), 'button', { skipSelector: '.active' });
@@ -4103,7 +4069,6 @@
       switchTab('macros');
     });
 
-    // ==================== SERVICES OVERLAY & PER-MENU SPOTLIGHT TOUR ====================
     const TOUR_BADGE_KEYS = {
       remap: 'tourBadgeRemap',
       lighting: 'tourBadgeLight',
@@ -4311,7 +4276,6 @@
       }
     }
 
-    // Unified Morphing Hub click: dismiss active notification OR open current tab guide
     $('toast').addEventListener('click', (e) => {
       e.currentTarget.blur();
       if ($('toast').classList.contains('is-notif')) {
@@ -4321,7 +4285,6 @@
       }
     });
 
-    // Bind Welcome, Services modal & Tour buttons
     $('btnWelcomeLang').addEventListener('click', (e) => {
       e.currentTarget.blur();
       state.lang = state.lang === 'id' ? 'en' : 'id';
@@ -4368,10 +4331,8 @@
       }
     });
 
-    // Expose tour hooks for applyLanguage / init / keydown / resize
     window._ak820TourHooks = { renderTourStep, positionTourStep, startTourForTab, endTour, openWelcomeModal, closeWelcomeModal, closeServicesModal };
 
-    // Official hellomasn creator social links (opened safely via Rust command)
     document.querySelectorAll('[data-contact]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         if (btn.dataset.contact === 'wa') {
@@ -4389,7 +4350,6 @@
       });
     });
 
-    // Custom Shortcut Builder
     $('scModGrid').querySelectorAll('.mod-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         scState.mods[btn.dataset.mod] = !scState.mods[btn.dataset.mod];
@@ -4449,7 +4409,6 @@
       assignSelectedKey({ name: parts.join('+'), type: 1, code1: mask, code2: scState.keyCode });
     });
 
-    // Macro controls
     $('btnMacroAdd').addEventListener('click', (e) => { e.currentTarget.blur(); addNewMacro(); });
     $('btnMacroEmptyAdd').addEventListener('click', (e) => { e.currentTarget.blur(); addNewMacro(); });
     $('btnMacroPreview').addEventListener('click', (e) => {
@@ -4587,7 +4546,6 @@
       e.target.value = '';
     });
 
-    // Click anywhere outside keycap / picker / actions to smoothly deselect selected key in Remap
     document.addEventListener('click', (e) => {
       if (activeTab !== 'remap' || selectedPos < 0) return;
       if (!$('modalBackdrop').classList.contains('hidden')) return;
@@ -4597,7 +4555,6 @@
       deselectKeyboardKey();
     });
 
-    // Settings
     $('btnRefreshFw').addEventListener('click', async () => {
       if (!engine.isConnected) { await tryConnect(true); return; }
       await engine.readFirmwareVersion();
@@ -4605,7 +4562,6 @@
     });
     $('btnFactoryReset').addEventListener('click', doFactoryReset);
 
-    // Modal
     $('modalCancel').addEventListener('click', () => closeModal(false));
     $('modalConfirm').addEventListener('click', () => {
       const inputEl = $('modalInput');
@@ -4619,7 +4575,6 @@
       if (e.target === $('modalBackdrop')) closeModal(false);
     });
 
-    // Global key events (Key Test + Macro Record + Lighting Reactive Preview + Alt/F10 SysMenu Guard)
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Alt' || e.key === 'F10') {
         e.preventDefault();
@@ -4750,7 +4705,6 @@
     });
   }
 
-  // ==================== BOOTSTRAP ====================
   function init() {
     applyTheme();
     initCustomTitlebar();

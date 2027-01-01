@@ -37,8 +37,7 @@ fn to_wide(s: &str) -> Vec<u16> {
 }
 
 fn enable_dll_injection_mitigation() {
-    // Block legacy global SetWindowsHookEx / AppInit DLL injectors (e.g. RTSSHooks64.dll)
-    // from injecting into the Ajazz AK820 Studio host process.
+
     let disable_extension_points: u32 = 1;
     unsafe {
         let _ = SetProcessMitigationPolicy(
@@ -114,9 +113,6 @@ pub fn notify_usb_change() {
     }
 }
 
-/// Prevents Windows invisible System Menu modal loop (GUI_SYSTEMMENUMODE / SC_KEYMENU)
-/// triggered by Alt/F10 keys, which deadlocks WebView2 cross-process SendMessage on Windows 11.
-/// Also wakes event-driven USB hotplug / knob threads on WM_DEVICECHANGE (lock-free, 0% idle polling).
 unsafe extern "system" fn safe_wndproc(
     hwnd: HWND,
     msg: u32,
@@ -208,7 +204,7 @@ fn open_hellomasn_contact(channel: String) -> Result<(), String> {
     };
     Command::new("cmd")
         .args(["/C", "start", "", url])
-        .creation_flags(0x0800_0000) // CREATE_NO_WINDOW
+        .creation_flags(0x0800_0000)
         .spawn()
         .map_err(|e| format!("Failed to open link: {}", e))?;
     Ok(())
@@ -310,7 +306,7 @@ fn start_hotplug_monitor(app: AppHandle, manager: Arc<HidManager>, hotplug_ev: i
             } else {
                 thread::sleep(Duration::from_secs(2));
             }
-            // Debounce Windows USB arrival/removal bursts and drain extra queued signal
+
             thread::sleep(Duration::from_millis(250));
             if hotplug_ev != 0 {
                 unsafe {
@@ -376,7 +372,7 @@ fn main() {
     enable_dll_injection_mitigation();
     let recovery_attempt = parse_recovery_attempt();
     if recovery_attempt > 0 {
-        // Give previous instance time to release WebView2 UserDataFolder lock cleanly
+
         thread::sleep(Duration::from_millis(450));
     }
 
@@ -386,7 +382,7 @@ fn main() {
     tauri::Builder::default()
         .manage(manager)
         .setup(move |app| {
-            // Create auto-reset Win32 events BEFORE hooking WndProc so WM_DEVICECHANGE never misses signals
+
             let hotplug_ev = unsafe { CreateEventW(std::ptr::null(), 0, 0, std::ptr::null()) as isize };
             let knob_ev = unsafe { CreateEventW(std::ptr::null(), 0, 0, std::ptr::null()) as isize };
             USB_HOTPLUG_EVENT.store(hotplug_ev, Ordering::SeqCst);

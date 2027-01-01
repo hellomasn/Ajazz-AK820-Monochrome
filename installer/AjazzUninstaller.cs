@@ -64,7 +64,6 @@ namespace AjazzAK820Uninstaller
                 if (res != DialogResult.Yes) return;
             }
 
-            // 1. Close running app cleanly (never kill self)
             try
             {
                 int selfPid = Process.GetCurrentProcess().Id;
@@ -84,7 +83,6 @@ namespace AjazzAK820Uninstaller
             }
             catch { }
 
-            // 2. Delete Start Menu & Desktop shortcuts
             try
             {
                 string programsDir = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
@@ -100,14 +98,12 @@ namespace AjazzAK820Uninstaller
             }
             catch { }
 
-            // 3. Remove Uninstall registry entry
             try
             {
                 Registry.CurrentUser.DeleteSubKeyTree(UninstallRegKey, false);
             }
             catch { }
 
-            // 4. Remove WebView2 user data cache
             try
             {
                 string wvData = Path.Combine(
@@ -118,7 +114,6 @@ namespace AjazzAK820Uninstaller
             }
             catch { }
 
-            // 5. Delete ONLY known application files (never delete user files!)
             string installDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             string[] appFiles = new string[]
             {
@@ -153,7 +148,6 @@ namespace AjazzAK820Uninstaller
                 );
             }
 
-            // Self-delete uninstaller & remove install directory ONLY if empty (no /s), using env vars to avoid cmd %/%/quote injection
             try
             {
                 string uninstExe = Path.Combine(installDir, "Uninstall " + AppName + ".exe");

@@ -266,7 +266,6 @@ namespace AjazzAK820Setup
             string exePath = Path.Combine(installDir, AppName + ".exe");
             string uninstPath = Path.Combine(installDir, "Uninstall " + AppName + ".exe");
 
-            // Remove legacy shortcuts to prevent duplicates
             try
             {
                 string programsDir = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
@@ -281,7 +280,6 @@ namespace AjazzAK820Setup
             }
             catch { }
 
-            // Clean up ONLY known legacy app files in previous install folders (never touches WebView2 user data)
             try
             {
                 string programsRoot = Path.Combine(
@@ -836,7 +834,6 @@ namespace AjazzAK820Setup
             try { Icon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location); } catch { }
             LoadLogo();
 
-            // Win11 Segoe UI Variable hierarchy (graceful Win10 Segoe UI fallback, no double-bold!)
             _fTitleBar = PickFont(new string[] { "Segoe UI Variable Text Semibold", "Segoe UI Semibold" }, 14, FontStyle.Regular);
             _fHero = PickFont(new string[] { "Segoe UI Variable Display", "Segoe UI" }, 23, FontStyle.Bold);
             _fHeroSub = PickFont(new string[] { "Segoe UI Variable Text", "Segoe UI" }, 14, FontStyle.Regular);
@@ -878,7 +875,6 @@ namespace AjazzAK820Setup
             _minBtn.Click += (s, e) => WindowState = FormWindowState.Minimized;
             Controls.Add(_minBtn);
 
-            // Card 1 — Destination Folder
             int cardW = w - padX * 2;
             _cardLocRect = new Rectangle(padX, S(120), cardW, S(92));
             int browseW = S(98);
@@ -935,7 +931,6 @@ namespace AjazzAK820Setup
             };
             Controls.Add(_browseBtn);
 
-            // Card 2 — Options
             _cardOptRect = new Rectangle(padX, S(226), cardW, S(136));
             int chkW = cardW - S(16);
             int chkX = _cardOptRect.X + S(8);
@@ -948,7 +943,6 @@ namespace AjazzAK820Setup
             Controls.Add(_chkDesktop);
             Controls.Add(_chkLaunch);
 
-            // Card 3 — Progress & Actions (matches Cards 1 & 2, 22px bottom canvas margin)
             int footerTop = S(376);
             int footerInnerW = cardW - S(32);
             _footerRect = new Rectangle(padX, footerTop, cardW, S(112));
@@ -1044,13 +1038,13 @@ namespace AjazzAK820Setup
             base.OnHandleCreated(e);
             try
             {
-                int cornerPref = 2; // DWMWCP_ROUND
+                int cornerPref = 2;
                 DwmSetWindowAttribute(Handle, 33, ref cornerPref, 4);
-                int dark = 1; // DWMWA_USE_IMMERSIVE_DARK_MODE
+                int dark = 1;
                 DwmSetWindowAttribute(Handle, 20, ref dark, 4);
                 if (_isWin11)
                 {
-                    int borderCol = 0x004A4A4A; // DWMWA_BORDER_COLOR (#4A4A4A)
+                    int borderCol = 0x004A4A4A;
                     DwmSetWindowAttribute(Handle, 34, ref borderCol, 4);
                 }
             }
@@ -1140,7 +1134,6 @@ namespace AjazzAK820Setup
             int tbH = S(42);
             int padX = S(22);
 
-            // Titlebar separator, refined logo & readable formal title
             using (Pen sep = new Pen(Color.FromArgb(38, 38, 38), 1f))
                 g.DrawLine(sep, 0, tbH, w, tbH);
             int tbLogoSz = S(19);
@@ -1150,7 +1143,6 @@ namespace AjazzAK820Setup
                 new Rectangle(padX + tbLogoSz + S(9), 0, w - padX - tbLogoSz - S(108), tbH), Color.FromArgb(207, 207, 207),
                 TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
-            // Formal Hero Header (single Ajazz logo + title, no version badge, no hm logo)
             int heroLogoSz = S(42);
             if (_logoImg != null)
                 g.DrawImage(_logoImg, new Rectangle(padX, S(58), heroLogoSz, heroLogoSz));
@@ -1163,7 +1155,6 @@ namespace AjazzAK820Setup
                 new Rectangle(heroTextX, S(84), w - heroTextX - padX, S(20)),
                 Color.FromArgb(148, 148, 148), TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
-            // Card 1 — Destination Folder
             using (GraphicsPath pLoc = DrawUtil.RoundedRect(new RectangleF(_cardLocRect.X, _cardLocRect.Y, _cardLocRect.Width, _cardLocRect.Height), S(10)))
             {
                 using (SolidBrush br = new SolidBrush(Color.FromArgb(22, 22, 22))) g.FillPath(br, pLoc);
@@ -1174,7 +1165,6 @@ namespace AjazzAK820Setup
                 new Rectangle(_cardLocRect.X + S(38), S(129), _cardLocRect.Width - S(54), S(21)),
                 Color.FromArgb(204, 204, 204), TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
-            // Rounded Path Input Wrapper (brightens on focus)
             Color inputBorder = _pathFocused ? Color.FromArgb(124, 124, 124) : Color.FromArgb(68, 68, 68);
             using (GraphicsPath pIn = DrawUtil.RoundedRect(new RectangleF(_pathWrapRect.X, _pathWrapRect.Y, _pathWrapRect.Width, _pathWrapRect.Height), S(6)))
             {
@@ -1182,7 +1172,6 @@ namespace AjazzAK820Setup
                 using (Pen pen = new Pen(inputBorder, 1f)) g.DrawPath(pen, pIn);
             }
 
-            // Card 2 — Options
             using (GraphicsPath pOpt = DrawUtil.RoundedRect(new RectangleF(_cardOptRect.X, _cardOptRect.Y, _cardOptRect.Width, _cardOptRect.Height), S(10)))
             {
                 using (SolidBrush br = new SolidBrush(Color.FromArgb(22, 22, 22))) g.FillPath(br, pOpt);
@@ -1193,14 +1182,12 @@ namespace AjazzAK820Setup
                 new Rectangle(_cardOptRect.X + S(38), S(235), _cardOptRect.Width - S(54), S(21)),
                 Color.FromArgb(204, 204, 204), TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
-            // Card 3 — Progress & Actions (matching rounded card)
             using (GraphicsPath pFoot = DrawUtil.RoundedRect(new RectangleF(_footerRect.X, _footerRect.Y, _footerRect.Width, _footerRect.Height), S(10)))
             {
                 using (SolidBrush br = new SolidBrush(Color.FromArgb(22, 22, 22))) g.FillPath(br, pFoot);
                 using (Pen pen = new Pen(Color.FromArgb(58, 58, 58), 1f)) g.DrawPath(pen, pFoot);
             }
 
-            // Status & Percentage aligned with inner card rail
             int footInnerX = _footerRect.X + S(16);
             int footInnerW = _footerRect.Width - S(32);
             Color statusCol = _error ? Color.FromArgb(248, 113, 113)
@@ -1213,7 +1200,6 @@ namespace AjazzAK820Setup
                 new Rectangle(_footerRect.Right - S(16) - S(56), S(390), S(56), S(20)),
                 Color.FromArgb(226, 226, 226), TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
 
-            // Windows 10 fallback border (Win11 uses crisp native rounded DWMWA_BORDER_COLOR)
             if (!_isWin11)
             {
                 using (Pen border = new Pen(Color.FromArgb(66, 66, 66), 1f))

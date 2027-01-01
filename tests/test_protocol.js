@@ -6,7 +6,6 @@ const { AjazzStudioEngine } = require(path.join(__dirname, '..', 'frontend', 'js
 
 const toHex = (pkt) => pkt.map((b) => b.toString(16).padStart(2, '0')).join('');
 
-// Verified 680K-V6 golden 64-byte wire packets ([reportId, ...63_bytes])
 const EMPTY_MACRO_PACKET = '0788000000000000'.repeat(8);
 const EMPTY_SINGLE_PACKET = '0799000000000000'.repeat(8);
 const MACRO_START_PACKET = '0701234567' + '00'.repeat(59);
@@ -64,7 +63,6 @@ const EXPECTED_FACTORY_RESET_PACKETS = [
 function createMockStack() {
   const newPackets = [];
 
-  // Mock Tauri invoke matching real Win32 AK820 hid_list_devices output (col03=0xFF00, col07=0xFF01)
   const mockDevices = [
     {
       id: 'dev_ff00',
@@ -102,12 +100,12 @@ function createMockStack() {
       assert.strictEqual(args.id, 'dev_ff01', 'Must write only to UsagePage 0xFF01');
       assert.strictEqual(args.reportId, 7, 'ReportID must be 7');
       assert.strictEqual(args.data.length, 63, 'Payload must be exactly 63 bytes');
-      // Wire packet = [reportId, ...63_bytes] = 64 bytes
+
       newPackets.push([args.reportId, ...args.data]);
       return null;
     }
     if (cmd === 'hid_receive_feature_report') {
-      return [7, 0x04, 0x05, ...new Array(61).fill(0)]; // version = 0x0405 = 1029
+      return [7, 0x04, 0x05, ...new Array(61).fill(0)];
     }
     throw new Error('Unexpected cmd: ' + cmd);
   };
@@ -119,14 +117,12 @@ function createMockStack() {
 (async () => {
   const { engine, newPackets } = createMockStack();
 
-  // Test 1: Device selection & auto-connect & firmware version
   const connected = await engine.connect();
   assert.strictEqual(connected, true, 'Engine must connect');
   assert.strictEqual(engine.transport.deviceId, 'dev_ff01', 'Must pick 0xFF01 device');
   assert.strictEqual(engine.firmwareVersion, '1029', 'Firmware version must match');
   console.log('[PASS] Test 1: Device selection (0xFF01), auto-connect & firmware version =', engine.firmwareVersion);
 
-  // Test 2: All 19 backlight modes + brightness/speed combos
   for (const m of DATA.BACKLIGHT_MODES) {
     const cfg = { mode: m.value, brightness: (m.value % 5) + 1, speed: ((m.value + 2) % 5) + 1 };
     await engine.setLightMode(cfg);
@@ -136,27 +132,26 @@ function createMockStack() {
   console.log('[PASS] Test 2: All 19 lighting modes match golden 680K-V6 vectors (19 x 64B)');
   newPackets.length = 0;
 
-  // Test 3: Full 21-packet key remap + multimedia + shortcuts + macros
   const layerKeys = DATA.LAYOUT_KEYS.map((k) => ({
     index: k.index, layer: 0, keyValue: k.code, keyName: k.name,
     lang: '', type: 0, code1: 0, code2: k.code, code3: 0
   }));
-  // Remap Del (code 76) -> Insert (73)
+
   const delPos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 76);
   layerKeys[delPos].code2 = 73;
-  // Remap Caps (code 57) -> Esc (41)
+
   const capsPos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 57);
   layerKeys[capsPos].code2 = 41;
-  // Remap Home (code 74) -> Volume + (234)
+
   const homePos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 74);
   layerKeys[homePos].code2 = 234;
-  // Shortcut on PgUp (code 75) -> Ctrl+Shift+Esc (code1=3, code2=41)
+
   const pgupPos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 75);
   layerKeys[pgupPos] = { ...layerKeys[pgupPos], type: 1, code1: 3, code2: 41, keyName: 'Ctrl+Shift+Esc' };
-  // Shortcut on PgDn (code 78) -> Win+D (code1=8, code2=7)
+
   const pgdnPos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 78);
   layerKeys[pgdnPos] = { ...layerKeys[pgdnPos], type: 1, code1: 8, code2: 7, keyName: 'Win+D' };
-  // Macro on End (code 77) -> macro index 0 with varied delays (5ms, 50ms, 500ms, 2000ms, 5000ms)
+
   const endPos = DATA.LAYOUT_KEYS.findIndex((k) => k.code === 77);
   layerKeys[endPos] = { ...layerKeys[endPos], type: 2, code1: 0, code2: 0, keyName: 'TestMacro' };
 
@@ -180,7 +175,6 @@ function createMockStack() {
   console.log('[PASS] Test 3: Full 21-packet Remap + Media + Shortcut + Macro match golden vectors (21 x 64B)');
   newPackets.length = 0;
 
-  // Test 4: Empty reset (all keys restored to default)
   const defaultKeys = DATA.LAYOUT_KEYS.map((k) => ({
     index: k.index, layer: 0, keyValue: k.code, keyName: k.name,
     lang: '', type: 0, code1: 0, code2: k.code, code3: 0
@@ -191,7 +185,6 @@ function createMockStack() {
   console.log('[PASS] Test 4: Reset all keys 21-packet sequence matches golden vectors');
   newPackets.length = 0;
 
-  // Test 5: Factory Reset
   await engine.factoryReset();
   assert.strictEqual(newPackets.length, 1);
   assert.strictEqual(newPackets[0][0], 0x07);
@@ -200,7 +193,6 @@ function createMockStack() {
   assert.deepStrictEqual(newPackets.map(toHex), EXPECTED_FACTORY_RESET_PACKETS, 'Factory reset packet must match golden vector!');
   console.log('[PASS] Test 5: Factory Reset (0x07 0xF0 0xAA) matches golden vector');
 
-  // Test 6: Validate all 82 keys (including Del) & 105 standard keys & 12 extra F-keys & 20 media keys & 20 shortcuts
   assert.strictEqual(DATA.LAYOUT_KEYS.length, 82);
   assert.strictEqual(DATA.STANDARD_KEYS.length, 105);
   assert.strictEqual(DATA.EXTRA_FUNCTION_KEYS.length, 12);

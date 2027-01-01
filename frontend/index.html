@@ -22,9 +22,9 @@
     </div>
   </div>
   <div class="app-shell">
-    <!-- ==================== LEFT STRUCTURED SIDEBAR ==================== -->
+
     <aside class="sidebar">
-      <!-- Brand Header (official transparent Ajazz Red emblem) -->
+
       <div class="sidebar-head">
         <span class="brand-mark-box" aria-hidden="true">
           <svg class="brand-svg" viewBox="1.8 2.5 60.4 60.45" fill="none" stroke="#E8383D" stroke-width="3.3" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="butt">
@@ -45,7 +45,6 @@
         </span>
       </div>
 
-      <!-- Structured Ladder: Navigation + Profiles -->
       <div class="sidebar-body">
         <div class="sb-section">
           <div class="sb-label" data-i18n="secMenu">Navigasi</div>
@@ -104,7 +103,6 @@
         </div>
       </div>
 
-      <!-- Pinned Sidebar Footer: Device Status + Language & Theme -->
       <div class="sidebar-foot">
         <div class="conn-card is-connecting" id="connPill" role="group">
           <span class="conn-ico-box" aria-hidden="true">
@@ -156,16 +154,14 @@
       </div>
     </aside>
 
-    <!-- ==================== RIGHT MAIN COLUMN ==================== -->
     <div class="main-col">
-      <!-- Main Page Header (exact 56px height matching Sidebar Brand Header) -->
+
       <header class="page-head">
         <div class="page-head-left">
           <h1 class="page-title" id="pageTitle">Remap Tombol</h1>
           <p class="page-sub" id="pageSub">Profil aktif: Standar</p>
         </div>
 
-        <!-- Unified Morphing Tutorial (?) <-> Notification Pill (Gaya A) -->
         <div class="page-head-right">
           <button type="button" class="header-toast" id="toast" role="button" aria-live="polite" title="Panduan lengkap menu ini">
             <span class="header-toast-pulse" aria-hidden="true"></span>
@@ -194,9 +190,8 @@
         </div>
       </header>
 
-      <!-- ==================== MAIN WORKSPACE BODY ==================== -->
       <main class="workspace">
-        <!-- STEP 1: FULL-WIDTH KEYBOARD STAGE CARD (aligned flush left & right with Step 2 below) -->
+
         <section class="card kb-card" id="kbStage">
           <div class="card-bar">
             <div class="card-bar-left">
@@ -255,7 +250,6 @@
             </div>
           </div>
 
-          <!-- Integrated Key Inspector Footer (Remap tab only — zero orphan bar!) -->
           <div class="kb-footer" id="kbInspectorFoot">
             <div class="inspector-left" id="inspectorInfo">
               <span class="inspector-prompt" data-i18n="selectKeyPrompt">Klik salah satu tombol di atas untuk mulai mengubah fungsinya.</span>
@@ -276,7 +270,6 @@
             </div>
           </div>
 
-          <!-- Integrated Lighting Note Footer (Lighting tab only — exact same height as Remap footer for 0px layout shift) -->
           <div class="kb-footer kb-footer-note hidden" id="kbLightFoot">
             <svg class="ico ico-sm kb-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"/>
@@ -287,7 +280,6 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 1: KEY REMAP (STEP 2 CARD) ==================== -->
         <section class="view-pane" id="viewRemap">
           <div class="card picker-card">
             <div class="card-bar">
@@ -305,19 +297,17 @@
             </div>
 
             <div class="picker-body">
-              <!-- Standard 105-key ANSI visual picker -->
+
               <div class="cat-pane" id="paneStandard">
                 <div class="std-picker-wrap" id="stdPickerWrap">
                   <div class="std-grid" id="stdGrid"></div>
                 </div>
               </div>
 
-              <!-- Multimedia (20 items = exact 5x4 symmetric grid) -->
               <div class="cat-pane hidden" id="paneMedia">
                 <div class="grid-media" id="mediaGrid"></div>
               </div>
 
-              <!-- Shortcuts (12-col split: 8 cols = 4x4 presets, 4 cols = custom builder) -->
               <div class="cat-pane hidden" id="paneShortcut">
                 <div class="grid-12 sc-split">
                   <div class="col-8 sc-presets-col">
@@ -360,7 +350,6 @@
                 </div>
               </div>
 
-              <!-- Macro Assignment -->
               <div class="cat-pane hidden" id="paneMacro">
                 <div class="macro-bind-head">
                   <span class="muted" data-i18n="macroBindHint">Klik makro untuk memasangkannya ke tombol keyboard yang sedang dipilih.</span>
@@ -372,10 +361,9 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 2: LIGHTING (12-COL SPLIT: 8 COLS MODES + 4 COLS CONTROLS) ==================== -->
         <section class="view-pane hidden" id="viewLighting">
           <div class="grid-12 lighting-grid">
-            <!-- Step 2: 19 Backlight Modes (8 cols) -->
+
             <div class="card col-8 light-modes-card">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -389,7 +377,6 @@
               </div>
             </div>
 
-            <!-- Step 3: Power, Real Brightness (Off/25-100%) & Speed (4 cols) -->
             <div class="card col-4 light-ctrl-card">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -399,7 +386,7 @@
               </div>
 
               <div class="card-pad light-ctrl-body">
-                <!-- Real Hardware Brightness (1=Off, 2=25%, 3=50%, 4=75%, 5=100%) -->
+
                 <div class="ctrl-block">
                   <div class="ctrl-head">
                     <span class="ctrl-label" data-i18n="lightBrightness">Kecerahan</span>
@@ -408,7 +395,6 @@
                   <div class="seg-meter" id="meterBrightness" data-ctrl="brightness"></div>
                 </div>
 
-                <!-- Speed (1..5) -->
                 <div class="ctrl-block" id="blockSpeed">
                   <div class="ctrl-head">
                     <span class="ctrl-label" data-i18n="lightSpeed">Kecepatan Efek</span>
@@ -421,10 +407,9 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 3: MACRO EDITOR (12-COL SPLIT: 4 COLS LIST + 8 COLS EDITOR) ==================== -->
         <section class="view-pane hidden" id="viewMacros">
           <div class="grid-12 macro-grid">
-            <!-- Left: Macro Library (4 cols) -->
+
             <div class="card col-4 macro-list-card">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -446,7 +431,6 @@
               </div>
             </div>
 
-            <!-- Right: Structured 3-Step Macro Editor (8 cols) -->
             <div class="card col-8 macro-ed-card">
               <div class="macro-empty-state" id="macroEmptyState">
                 <svg class="empty-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -504,7 +488,6 @@
                     <span id="macroPreviewText">—</span>
                   </div>
 
-                  <!-- Step 1 & Step 2 aligned side-by-side in crisp 50/50 3-row twin layout -->
                   <div class="macro-step-grid">
                     <div class="macro-step-box">
                       <div class="macro-step-head">
@@ -580,7 +563,6 @@
                     </div>
                   </div>
 
-                  <!-- Step 3: Action Table -->
                   <div class="macro-table-section">
                     <div class="sub-section-label" data-i18n="macroStep3Table">3. Urutan Aksi Makro</div>
                     <div class="macro-table-wrap">
@@ -607,10 +589,9 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 4: SETTINGS (12-COL STRUCTURED BENTO) ==================== -->
         <section class="view-pane hidden" id="viewSettings">
           <div class="grid-12 settings-grid">
-            <!-- Device Information (6 cols) -->
+
             <div class="card col-6">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -651,7 +632,6 @@
               </div>
             </div>
 
-            <!-- Hardware FN Shortcuts (6 cols) -->
             <div class="card col-6">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -664,7 +644,6 @@
               </div>
             </div>
 
-            <!-- About & Creator (hellomasn) (6 cols) -->
             <div class="card col-6">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -740,7 +719,6 @@
               </div>
             </div>
 
-            <!-- Software Information & Factory Reset (6 cols) -->
             <div class="card col-6">
               <div class="card-bar">
                 <div class="card-bar-left">
@@ -783,7 +761,6 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL DIALOG ==================== -->
   <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -800,7 +777,6 @@
     </div>
   </div>
 
-  <!-- ==================== HELLOMASN SERVICES OVERLAY ==================== -->
   <div class="modal-backdrop hidden" id="servicesBackdrop" role="dialog" aria-modal="true">
     <div class="modal-box services-modal-box">
       <div class="modal-head services-modal-head">
@@ -880,7 +856,6 @@
     </div>
   </div>
 
-  <!-- ==================== FIRST-LAUNCH WELCOME OVERLAY ==================== -->
   <div class="modal-backdrop hidden" id="welcomeBackdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
     <div class="modal-box welcome-modal-box">
       <div class="modal-head welcome-modal-head">
@@ -955,7 +930,6 @@
     </div>
   </div>
 
-  <!-- ==================== INTERACTIVE 6-STEP SPOTLIGHT TOUR ==================== -->
   <div class="tour-overlay hidden" id="tourOverlay" role="dialog" aria-modal="true" aria-label="Interactive Guide">
     <div class="tour-spotlight" id="tourSpot" aria-hidden="true"></div>
     <div class="tour-card" id="tourCard">

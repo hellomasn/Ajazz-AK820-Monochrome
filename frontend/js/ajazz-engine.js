@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Ajazz AK820 Monochrome Studio v2.0 — Verbatim Official 680K-V6 USB Engine
-   Direct Win32 HID transport via Tauri + Rust (VID 0x1A2C / PID 0x6E81)
-   Zero protocol guessing: byte layouts match official Ajazz class I 1:1.
-   ========================================================================== */
 (function (root) {
   'use strict';
 
@@ -18,9 +13,6 @@
     return /Device not connected|HID device closed|HID device not found|err=1167\b|err=5\b|CreateFileW failed/i.test(msg);
   }
 
-  /**
-   * Low-level Tauri Win32 HID Transport (mirrors official Ajazz hid_write & hid_get_feature_report)
-   */
   class TauriHidTransport {
     constructor(opts) {
       opts = opts || {};
@@ -56,7 +48,7 @@
 
     _pickControlDevice(devices) {
       if (!Array.isArray(devices) || devices.length === 0) return null;
-      // Strict hardware safety match: ONLY VID 0x1A2C, PID 0x6E81, UsagePage 0xFF01 with outputReports
+
       return devices.find((d) => {
         if (d.vendorId !== TARGET_VID || d.productId !== TARGET_PID) return false;
         const cols = d.collections || [];
@@ -128,11 +120,6 @@
       }
     }
 
-    /**
-     * Exact verbatim Ajazz hid_write(arr65):
-     * Slices arr[1..], truncates to reportCount (63), sends with reportId (7).
-     * Wire packet sent by Win32 WriteFile is [reportId, ...63_bytes] = 64 bytes.
-     */
     async hid_write(arr65) {
       if (!this.connected || !this.deviceId) {
         throw new Error('Device not connected');
@@ -140,7 +127,6 @@
       const invoke = this._getInvoke();
       if (!invoke) throw new Error('Tauri invoke unavailable');
 
-      // Mirror official webhid_send_command padding + hid_write slicing
       const padded = new Array(Math.max(33, arr65.length)).fill(0);
       for (let i = 0; i < arr65.length; i++) {
         padded[i] = arr65[i] & 0xFF;
@@ -157,10 +143,6 @@
       });
     }
 
-    /**
-     * Exact verbatim Ajazz hid_get_feature_report(reportId, cmdArr):
-     * Calls Win32 HidD_GetFeature and wraps result in DataView.
-     */
     async hid_get_feature_report(reportId) {
       if (!this.connected || !this.deviceId) {
         throw new Error('Device not connected');
@@ -202,16 +184,11 @@
     }
   }
 
-  /**
-   * Verbatim Official Ajazz 680K-V6 Protocol Class
-   * Every packet header, delay encoding, and 21-packet macro/key sequence
-   * is preserved 1:1 from official Ajazz class I.
-   */
   class Protocol680KV6 {
     constructor(transport, opts) {
       opts = opts || {};
       this.transport = transport;
-      // Allow zero-ms delay override strictly for fast unit tests; runtime always uses real delays
+
       this._delayScale = typeof opts.delayScale === 'number' ? opts.delayScale : 1;
       this._lastLightWriteAt = 0;
     }
@@ -274,10 +251,6 @@
       return code;
     }
 
-    /**
-     * Exact verbatim Ajazz getDelayTime680KV6(actionBit, delayMs)
-     * actionBit: 0 = key down, 1 = key up
-     */
     getDelayTime680KV6(actionBit, delayMs) {
       let result = 0;
       let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, s = 0, c = 0, d = 0;
@@ -345,10 +318,6 @@
       if (1 & mods) { buf[o++] = 224; buf[o++] = this.getDelayTime680KV6(1, 10); }
     }
 
-    /**
-     * Exact verbatim Ajazz setLightMode({ mode, brightness, speed })
-     * mode: 1 or 3..20; brightness: 1..5; speed: 1..5
-     */
     async setLightMode(cfg) {
       const mode = Math.max(1, Math.min(20, Number(cfg.mode) || 1));
       const brightness = Math.max(1, Math.min(5, Number(cfg.brightness) || 5));
@@ -366,9 +335,6 @@
       this._lastLightWriteAt = Date.now();
     }
 
-    /**
-     * Exact verbatim Ajazz setAllKeyDataFromKeyInfos680KV6(profile, layer, layoutKeys, layerKeyInfos, macroProfiles)
-     */
     async setAllKeyDataFromKeyInfos680KV6(profile, layer, layoutKeys, layerKeyInfos, macroProfiles) {
       const macros = [];
       const shortcuts = [];
@@ -400,11 +366,8 @@
       return { macros: macros.length, shortcuts: shortcuts.length, singleKeys: singleKeys.length };
     }
 
-    /**
-     * Exact verbatim Ajazz 21-packet 680K-V6 key + macro + shortcut synchronization
-     */
     async setAllKeyData680KV6(_profile, _layer, macros, shortcuts, singleKeys) {
-      // Mandatory official Ajazz EEPROM lighting commit cooldown enforced globally across all paths
+
       if (this._lastLightWriteAt > 0) {
         const elapsedSinceLight = Date.now() - this._lastLightWriteAt;
         this._lastLightWriteAt = 0;
@@ -413,7 +376,6 @@
         }
       }
 
-      // Phase 1: Macro & Shortcut Init Packet (0x07 0x01 0x23 0x45 0x67)
       const initMacro = new Array(65).fill(0);
       initMacro[0] = 7;
       initMacro[1] = 1;
@@ -451,7 +413,6 @@
         count++;
       }
 
-      // Pack 128 x 6-byte slices into 1024 bytes with [0x07, 0x88] 2-byte prefix per 8-byte block
       let d = 0;
       const packed = new Array(1200).fill(0);
       let h = 0;
@@ -465,7 +426,6 @@
         d += 6;
       }
 
-      // End Macro Packet (0x07 0xAB 0xCD 0xEF 0x00)
       const endMacro = new Array(65).fill(0);
       endMacro[0] = 7;
       endMacro[1] = 171;
@@ -520,7 +480,7 @@
             congested = true;
           }
         } finally {
-          // ALWAYS send endMacro if we entered Macro Programming Mode so keyboard NEVER stays stuck!
+
           if (enteredMacroMode && this.transport.connected && !fatalDisconnectErr) {
             await this.delay(35);
             try { await this.setData(endMacro); } catch (_) {}
@@ -535,10 +495,8 @@
         break;
       }
 
-      // Phase 2: Single-Key Remap Block (3 packets)
       await this.delay(150);
 
-      // Init Single-Key (0x07 0x76 0x54 0x32 0x10)
       const initSingle = new Array(65).fill(0);
       initSingle[0] = 7;
       initSingle[1] = 118;
@@ -546,14 +504,12 @@
       initSingle[3] = 50;
       initSingle[4] = 16;
 
-      // Pack up to 12 single-key pairs (orig at [0..11], new at [12..23])
       const singleBuf = new Array(65).fill(0);
       for (let i = 0; i < Math.min(singleKeys.length, 12); i++) {
         singleBuf[i] = singleKeys[i].keyCode;
         singleBuf[i + 12] = singleKeys[i].newKeyCode;
       }
 
-      // Wrap in 8 x [0x07, 0x99, 6 bytes] = 64 bytes
       const singlePkt = new Array(65).fill(0);
       let m = 0;
       h = 0;
@@ -567,7 +523,6 @@
         m += 6;
       }
 
-      // End Single-Key (0x07 0xFE 0xDC 0xBA 0x00)
       const endSingle = new Array(65).fill(0);
       endSingle[0] = 7;
       endSingle[1] = 254;
@@ -601,7 +556,7 @@
             congested = true;
           }
         } finally {
-          // ALWAYS exit Single-Key Programming Mode so keyboard NEVER stays frozen!
+
           if (enteredSingleMode && this.transport.connected && !fatalDisconnectErr) {
             await this.delay(35);
             try { await this.setData(endSingle); } catch (_) {}
@@ -618,10 +573,6 @@
       await this.delay(100);
     }
 
-    /**
-     * Safely sends official endMacro (0x07 0xAB 0xCD 0xEF 0x00) and endSingle (0x07 0xFE 0xDC 0xBA 0x00)
-     * exit-programming-mode packets to recover a keyboard stuck after an interrupted write.
-     */
     async recoverExitProgrammingMode() {
       const endMacro = new Array(65).fill(0);
       endMacro[0] = 7;
@@ -643,9 +594,6 @@
       await this.delay(35);
     }
 
-    /**
-     * Exact verbatim Ajazz Factory Reset (0xF0 0xAA)
-     */
     async restoreKeyboardFactorySettings() {
       const pkt = new Array(65).fill(0);
       pkt[1] = 240;
@@ -658,9 +606,6 @@
     }
   }
 
-  /**
-   * High-level Studio Engine combining Transport + Queued 680K-V6 Protocol
-   */
   class AjazzStudioEngine {
     constructor(opts) {
       opts = opts || {};
@@ -787,7 +732,7 @@
             await this.protocol.setLightMode(lightCfg);
           }
           if (doLight && doKeys) {
-            // Mandatory official Ajazz EEPROM lighting commit cooldown (66ms + 500ms + safety margin)
+
             await this.protocol.delay(600);
             this.protocol._lastLightWriteAt = 0;
           }
