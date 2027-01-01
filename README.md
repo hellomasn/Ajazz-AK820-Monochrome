@@ -6,6 +6,55 @@ No cloud accounts, no telemetry, no background tray process, and no heavy Electr
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/lighting-white-iceblue.png" alt="Lighting Simulation — White Edition (Ice-Blue LED)" width="100%" />
+  <br />
+  <sub><b>Lighting Simulation</b> — White Edition (Ice-Blue LED, Dark Theme)</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/remap-dark-black.png" alt="Key Remap — Dark Theme & Black Edition" width="100%" />
+      <br />
+      <sub><b>Key Remap</b> — Dark Theme &amp; Black Edition</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/remap-light-white.png" alt="Key Remap — Light Theme & White Edition" width="100%" />
+      <br />
+      <sub><b>Key Remap</b> — Light Theme &amp; White Edition</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/lighting-black-whiteled.png" alt="Lighting Simulation — Black Edition (White LED)" width="100%" />
+      <br />
+      <sub><b>Lighting Simulation</b> — Black Edition (White LED)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/macros-dark.png" alt="Macro Editor" width="100%" />
+      <br />
+      <sub><b>Macro Editor</b> — Action Sequence &amp; Timing</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/settings-dark.png" alt="Settings & Hardware Info" width="100%" />
+      <br />
+      <sub><b>Settings</b> — Device Info, FN Shortcuts &amp; Backup</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/welcome.png" alt="First-Launch Welcome Onboarding" width="100%" />
+      <br />
+      <sub><b>Welcome</b> — First-Launch Setup (EN/ID &amp; Theme)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Key Features
 
 - **Accurate 82-Key Physical Layout + Rotary Knob**
@@ -155,6 +204,7 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 ## Project Structure
 
 ```text
+├── docs/screenshots/       # High-resolution UI preview screenshots
 ├── frontend/               # Vanilla HTML, CSS, local Plus Jakarta Sans fonts, 2K optical masks & JS controllers
 ├── src-tauri/              # Tauri v2 + Rust host (Win32 Overlapped HID, CoreAudio callback, safety guards)
 ├── installer/              # Standalone C# setup & uninstaller sources
